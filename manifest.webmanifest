@@ -4,7 +4,7 @@
   "description": "An independent software studio of one making calm, steady instruments for everyday life.",
   "start_url": "./index.html",
   "scope": "./",
-  "display": "standalone",
+  "display": "browser",
   "orientation": "any",
   "background_color": "#f4efe4",
   "theme_color": "#f4efe4",

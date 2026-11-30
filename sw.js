@@ -1,9 +1,9 @@
 /* ============================================================================
    DARIUS TATUM — ZERO-DEPENDENCY OFFLINE SERVICE WORKER
    100% On-Device Cache-First Architecture · Zero Analytics or Tracking Beacons
-   Bumped to v73 for The Paperback Colophon launch (evicts v72 Long Exposure cache)
+   Bumped to v74 for AI Studio polish (evicts v73 Colophon cache)
    ============================================================================ */
-const CACHE_NAME = 'dariustatum-v73';
+const CACHE_NAME = 'dariustatum-v74';
 const CORE_ASSETS = [
   './',
   './index.html',

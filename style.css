@@ -175,18 +175,52 @@ html.js .stock-toggle {
   display: inline-flex;
 }
 
-.stock-toggle:hover {
+.stock-toggle:hover,
+.stock-toggle:focus-visible {
   color: var(--ink);
   border-color: var(--ink-muted);
   background: var(--paper-sunken);
 }
 
-.stock-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0.78;
+.stock-cue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: currentColor;
+}
+
+.stock-cue svg {
+  width: 13px;
+  height: 13px;
+}
+
+.stock-cue-sun {
+  display: block;
+}
+
+.stock-cue-moon {
+  display: none;
+}
+
+html[data-theme="evening"] .stock-cue-sun {
+  display: none;
+}
+
+html[data-theme="evening"] .stock-cue-moon {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="day"]) .stock-cue-sun {
+    display: none;
+  }
+
+  html:not([data-theme="day"]) .stock-cue-moon {
+    display: block;
+  }
 }
 
 /* Title block */
@@ -256,6 +290,18 @@ html.js .stock-toggle {
   align-items: baseline;
 }
 
+/* 01 sits against a tall app icon; keep the number on the icon/title center, not the icon's baseline */
+.item-grid:has(.urge-header) {
+  align-items: start;
+}
+
+.item-grid:has(.urge-header) .item-num {
+  display: flex;
+  align-items: center;
+  height: 46px;
+  line-height: 1;
+}
+
 .item-num {
   font-family: var(--mono);
   font-size: 0.78rem;
@@ -270,10 +316,15 @@ html.js .stock-toggle {
 
 .urge-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.85rem;
   margin-bottom: 0.45rem;
   flex-wrap: wrap;
+}
+
+.urge-header .item-title-row {
+  min-height: 46px;
+  align-items: center;
 }
 
 .app-icon {
@@ -302,6 +353,11 @@ html.js .stock-toggle {
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--ink);
+}
+
+/* 02 and 03 stay listed and truthful; their titles recede slightly next to Urge Walk */
+.index-item.is-planned .item-title {
+  font-weight: 400;
 }
 
 .item-status {
@@ -461,7 +517,6 @@ html[data-theme="evening"] .plate-phone {
   display: block;
   font-size: 1.05rem;
   color: var(--ink-muted);
-  opacity: 0.65;
   margin-bottom: 1rem;
 }
 
