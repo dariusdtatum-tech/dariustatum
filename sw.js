@@ -1,14 +1,20 @@
 /* ============================================================================
    DARIUS TATUM — ZERO-DEPENDENCY OFFLINE SERVICE WORKER
    100% On-Device Cache-First Architecture · Zero Analytics or Tracking Beacons
+   Bumped to v73 for The Paperback Colophon launch (evicts v72 Long Exposure cache)
    ============================================================================ */
-const CACHE_NAME = 'dariustatum-v72';
+const CACHE_NAME = 'dariustatum-v73';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './privacy.html',
+  './style.css',
+  './favicon.svg',
   './manifest.webmanifest',
   './icons/icon-192.svg',
-  './icons/icon-512.svg'
+  './icons/icon-512.svg',
+  './assets/fonts/geist-latin-wght.woff2',
+  './assets/fonts/geist-mono-latin-400.woff2'
 ];
 
 self.addEventListener('install', (event) => {
@@ -33,8 +39,7 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-  if (event.request.headers.has('range')) return; // let media range requests go to the network
-  if (/\.mp4$/.test(new URL(event.request.url).pathname)) return; // never cache footage
+  if (event.request.headers.has('range')) return;
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
       if (cachedResponse) return cachedResponse;

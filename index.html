@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Darius Tatum — Calm, steady software for everyday life</title>
+<meta name="description" content="Darius Tatum — An independent software studio of one making calm, steady instruments for everyday life." />
+<link rel="canonical" href="https://dariustatum.com/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Darius Tatum" />
+<meta property="og:title" content="Darius Tatum — Calm, steady software for everyday life" />
+<meta property="og:description" content="An independent software studio of one making calm, steady instruments for everyday life." />
+<meta property="og:url" content="https://dariustatum.com/" />
+<meta property="og:image" content="https://dariustatum.com/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Darius Tatum — Calm, steady instruments for everyday life" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Darius Tatum — Calm, steady software for everyday life" />
+<meta name="twitter:description" content="An independent software studio of one making calm, steady instruments for everyday life." />
+<meta name="twitter:image" content="https://dariustatum.com/og-image.png" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#f4efe4" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#171512" media="(prefers-color-scheme: dark)" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+<link rel="preload" href="./assets/fonts/geist-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="./style.css" />
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    try {
+      var saved = sessionStorage.getItem('dt-stock');
+      if (saved === 'day' || saved === 'evening') {
+        d.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="sheet">
+    <header class="running-head">
+      <span class="studio-mark">Darius Tatum</span>
+      <button type="button" class="stock-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch paper stock between day and evening">
+        <span class="stock-dot" aria-hidden="true"></span>
+        <span id="themeLabel">Stock · By day</span>
+      </button>
+    </header>
+
+    <main id="main">
+      <section class="intro" aria-label="Studio introduction">
+        <h1>Calm, steady instruments for everyday life.</h1>
+        <p>An independent software studio of one. Each instrument is built slowly, kept local-first, and priced honestly — with no ads, ever.</p>
+      </section>
+
+      <section id="work" aria-labelledby="instrumentsHeading">
+        <div class="section-head">
+          <h2 id="instrumentsHeading">Instruments</h2>
+          <span class="section-meta">01–03</span>
+        </div>
+
+        <ol class="index-list">
+          <li class="index-item">
+            <div class="item-grid">
+              <span class="item-num is-primary">01</span>
+              <div>
+                <div class="urge-header">
+                  <picture>
+                    <source data-stock-dark media="(prefers-color-scheme: dark)" srcset="./assets/plates/urge-walk-icon-evening.png" />
+                    <img
+                      class="app-icon"
+                      src="./assets/plates/urge-walk-icon-day.png"
+                      width="46"
+                      height="46"
+                      alt="Urge Walk Field Book app icon"
+                    />
+                  </picture>
+                  <div class="item-title-row">
+                    <h3 class="item-title">Urge Walk</h3>
+                    <span class="item-status">iPhone · In development</span>
+                  </div>
+                </div>
+                <p class="item-copy">Urges pass, like waves. This is the app for the next few minutes — ride out an urge with a short walk, a breath, or a few senses.</p>
+                <div class="item-actions">
+                  <a class="urge-link" href="https://urgewalk.app/" rel="noopener">Visit urgewalk.app <span aria-hidden="true">→</span></a>
+                  <details class="plate-disclosure">
+                    <summary class="plate-summary">
+                      <span class="label-closed">Inspect iPhone plates</span>
+                      <span class="label-open">Hide iPhone plates</span>
+                    </summary>
+                    <div class="plate-drawer">
+                      <div class="plate-pair">
+                        <figure class="plate-figure">
+                          <picture>
+                            <source data-stock-dark media="(prefers-color-scheme: dark)" srcset="./assets/plates/urge-walk-home-evening.jpg" />
+                            <img
+                              class="plate-phone"
+                              src="./assets/plates/urge-walk-home-day.jpg"
+                              width="215"
+                              height="467"
+                              loading="lazy"
+                              decoding="async"
+                              alt="Urge Walk Home screen showing Plate I Room for today"
+                            />
+                          </picture>
+                          <figcaption class="plate-caption">Plate I · Home (“Room for today.”)</figcaption>
+                        </figure>
+                        <figure class="plate-figure">
+                          <picture>
+                            <source data-stock-dark media="(prefers-color-scheme: dark)" srcset="./assets/plates/urge-walk-walk-evening.jpg" />
+                            <img
+                              class="plate-phone"
+                              src="./assets/plates/urge-walk-walk-day.jpg"
+                              width="215"
+                              height="467"
+                              loading="lazy"
+                              decoding="async"
+                              alt="Urge Walk active ten-minute walk timer screen"
+                            />
+                          </picture>
+                          <figcaption class="plate-caption">Active Walk · 10-minute shore timer</figcaption>
+                        </figure>
+                      </div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="index-item">
+            <div class="item-grid">
+              <span class="item-num">02</span>
+              <div>
+                <div class="item-title-row">
+                  <h3 class="item-title">Fitness app</h3>
+                  <span class="item-status">In planning · Early days</span>
+                </div>
+                <p class="item-copy">Quiet strength and mobility tracking without streaks, leaderboards, or feeds.</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="index-item">
+            <div class="item-grid">
+              <span class="item-num">03</span>
+              <div>
+                <div class="item-title-row">
+                  <h3 class="item-title">Christian game</h3>
+                  <span class="item-status">In planning · Early days</span>
+                </div>
+                <p class="item-copy">A thoughtful interactive world in early planning, shaped for all ages.</p>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="about" aria-labelledby="practiceHeading">
+        <div class="section-head">
+          <h2 id="practiceHeading">Colophon &amp; Practice</h2>
+          <span class="section-meta">Studio of one</span>
+        </div>
+        <p class="notes-prose">Founded on <strong>calm, freedom, healing, and overcoming</strong>. Software here is written for longevity rather than engagement loops: your data remains on your device, updates respect your muscle memory, and pricing is plain and upfront (Urge Walk Premium pricing TBD).</p>
+      </section>
+
+      <div class="scripture-block" role="region" aria-label="Scripture">
+        <span class="fleuron" aria-hidden="true">&#10087;</span>
+        <blockquote>
+          “He maketh the storm a calm, so that the waves thereof are still.”
+        </blockquote>
+        <cite>Psalm 107:29 · King James Version</cite>
+      </div>
+    </main>
+
+    <footer class="colophon-foot">
+      <nav class="foot-links" aria-label="Footer">
+        <a class="foot-link" href="mailto:dariusdtatum@gmail.com">Contact</a>
+        <a class="foot-link" href="./privacy.html">Privacy</a>
+      </nav>
+      <span>No trackers · no cookies</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeToggle');
+      var label = document.getElementById('themeLabel');
+      var darkSources = Array.prototype.slice.call(document.querySelectorAll('source[data-stock-dark]'));
+      var themeMetas = Array.prototype.slice.call(document.querySelectorAll('meta[name="theme-color"]'));
+      var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      function currentStock() {
+        var explicit = root.getAttribute('data-theme');
+        if (explicit === 'day' || explicit === 'evening') return explicit;
+        return (mq && mq.matches) ? 'evening' : 'day';
+      }
+
+      function applyStock(mode, persist) {
+        var next = mode === 'evening' ? 'evening' : 'day';
+        root.setAttribute('data-theme', next);
+        if (label) label.textContent = next === 'evening' ? 'Stock · At evening' : 'Stock · By day';
+        if (btn) btn.setAttribute('aria-pressed', next === 'evening' ? 'true' : 'false');
+        darkSources.forEach(function (src) {
+          src.setAttribute('media', next === 'evening' ? 'all' : 'not all');
+        });
+        var hex = next === 'evening' ? '#171512' : '#f4efe4';
+        themeMetas.forEach(function (m) {
+          m.removeAttribute('media');
+          m.setAttribute('content', hex);
+        });
+        if (persist) {
+          try { sessionStorage.setItem('dt-stock', next); } catch (e) {}
+        }
+      }
+
+      applyStock(currentStock(), false);
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          applyStock(currentStock() === 'evening' ? 'day' : 'evening', true);
+        });
+      }
+
+      if (mq && mq.addEventListener) {
+        mq.addEventListener('change', function (ev) {
+          try {
+            if (!sessionStorage.getItem('dt-stock')) {
+              applyStock(ev.matches ? 'evening' : 'day', false);
+            }
+          } catch (e) {
+            applyStock(ev.matches ? 'evening' : 'day', false);
+          }
+        });
+      }
+
+      if (
+        'serviceWorker' in navigator &&
+        (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+      ) {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      }
+    })();
+  </script>
+</body>
+</html>
