@@ -186,6 +186,9 @@ function runGmailGuard() {
   }
   const hits = [];
   const lower = needle.toLowerCase();
+  // Public studio contact: allow only this exact address (mailto or bare). Any other Google mail address still fails.
+  const allowedAddress = 'dariusdtatum@gmail.com';
+  const allowedMailto = 'mailto:' + allowedAddress;
   for (const f of files) {
     if (SKIP_GMAIL_PATH(f)) continue;
     let buf;
@@ -197,7 +200,8 @@ function runGmailGuard() {
     if (isBinary(buf)) continue;
     const lines = buf.toString('utf8').split(/\r?\n/);
     lines.forEach((line, i) => {
-      if (line.toLowerCase().includes(lower)) hits.push(`${f}:${i + 1}`);
+      const remainder = line.split(allowedMailto).join('').split(allowedAddress).join('');
+      if (remainder.toLowerCase().includes(lower)) hits.push(`${f}:${i + 1}`);
     });
   }
   if (hits.length) {
@@ -208,7 +212,7 @@ function runGmailGuard() {
     section(title, body, true);
     addFail(`Google mail address guard: ${hits.length} hit(s) in tracked files.`);
   } else {
-    section(title, 'PASS: no Google mail address in tracked files (tooling files skipped).', false);
+    section(title, 'PASS: no Google mail address in tracked files (tooling files skipped; dariusdtatum@gmail.com is allowed).', false);
   }
 }
 
