@@ -1,39 +1,27 @@
 # Darius Tatum — Studio Site
 
 The studio site of Darius Tatum, a one-person studio making calm, steady
-software instruments for everyday life. This repo is the site: one static
-page — a still photograph, a verse laid over it, and the work listed
-plainly.
+software instruments for everyday life. This repo is the site. It is a
+plain static GitHub Pages site with no build step. Pushing to `main`
+redeploys https://dariustatum.com/.
 
-**Current (Nov 9, 2026): read `docs/product/DESIGN-PRINCIPLES.md` first.** The
-homepage is now Long Exposure: a misty sea in 4K motion (Pixabay footage,
-self-hosted Geist fonts), live at dariustatum.com, still noindex. The
-Oct 22 lighthouse/compass direction below is history. Prototypes (Long
-Exposure, The Rebuild) are on branch `design-direction-groundwork`; the ten
-improvement rounds are in `docs/audits/2026-11-09-improvement-rounds.md`.
+**Current (Nov 30, 2026): The Paperback Colophon is live.** Darius chose
+it on Nov 29 ("01 - Paperback Colophon is the best out of the three. It's
+enough.") and it shipped to `main` the same night. Read
+`docs/product/DESIGN-PRINCIPLES.md` first; it is the source of truth.
 
-**Direction update (Oct 22, 2026, Darius's call):** the site now carries
-his own name. Stills over motion — real photographs, free to use, sourced
-from Pixabay; the header shape, the colours and the rotating compass star
-stay; the voyage legs (Departure, The Open Sea, Harbors, Arrival) are
-retired; the page no longer sells or invites an experience — it records
-the work, at whose foundation is sophisticated calm. The v43–v53 direction
-documented below is superseded by this note. The custom domain, when
-bought, will be dariustatum.com (verified unregistered Oct 22, 2026); the
-November checklist below applies to that domain. The repo itself was
-renamed to `dariustatum` the same evening — the old repo
-URL redirects to the new one — and the favicon and PWA icons are now the
-still gold compass star on night blue.
+It is one literary sheet, about 39rem / 62ch wide, on warm rag paper by
+day (`#f4efe4`) and charcoal by evening (`#171512`). Type is Iowan Old
+Style / Palatino with self-hosted Geist and Geist Mono. The page lists the
+instruments, a short colophon, a verse and the footer. A Stock control
+switches the Urge Walk plates between day and evening for the current tab
+only (`sessionStorage`), and the plates also follow the system dark mode
+when nothing has been chosen. Search indexing is on. The public contact is
+`mailto:dariusdtatum@gmail.com`.
 
-**Photographs (provenance):** the hero is Pixabay photo
-`lighthouse-3973197` (lighthouse in ice, lamp lit) and the second still is
-`sea-4257204` (red sun, distant ship) — both free to use, including
-commercially, under the Pixabay Content License; no attribution is
-required (the footer credits the source as a courtesy). Two more chosen
-stills are held in reserve: `sailboat-9597523` and `anchored-1850849`.
-
-**Live preview:** https://dariustatum.com/ (domain bought Nov 9, 2026 on Cloudflare; still noindex)
-(GitHub Pages; pushing to `main` redeploys. Pre-launch, so it is not indexed.)
+Long Exposure (the Nov 9 misty-sea homepage) is archived at
+`archive/long-exposure-2026-11/`. The Oct 22 lighthouse/compass notes
+further down this file are history.
 
 ## Run it
 
@@ -44,28 +32,119 @@ python3 -m http.server
 ```
 
 Open `http://localhost:8000`. Opening `index.html` directly also works; the
-service worker just won't register from `file://`.
+service worker just won't register from `file://`. Never use ports `8799` or
+`8811` (other local projects use them).
+
+Before a change that touches the site files, from the repo root:
+
+```bash
+npm install   # first time only
+npm run check
+```
+
+`./tools/check.sh` does the same. It must PASS before pushing `main`.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `index.html` | The whole site: markup, styles and script |
-| `style.css` | Shared styles for the small static pages (privacy); palette and fonts match `index.html` |
-| `sw.js` | Service worker. Bump `dariustatum-vNN` on every deploy (currently v72) |
-| `manifest.webmanifest`, `icons/`, `apple-touch-icon.png`, `favicon.svg` | PWA and icons |
-| `privacy.html` | Privacy page, kept at the root so its URL stays stable |
-| `404.html` | Standalone not-found page |
-| `og-image.png` | Link-preview image |
-| `robots.txt`, `sitemap.xml` | Crawler rules (see "Pre-launch state") |
-| `docs/` | Working documents: App Store guides, site audits, studio roadmap |
+| `index.html` | Studio home: the Colophon sheet |
+| `style.css` | Shared design tokens and layout for index, privacy and 404 |
+| `sw.js` | Service worker, cache-first. Current cache is `dariustatum-v73`, which evicts the v72 Long Exposure cache. Bump `dariustatum-vNN` only when a deploy changes cached site files |
+| `privacy.html` | Privacy page for this site only; Urge Walk has its own |
+| `404.html` | Standalone not-found page (kept `noindex, nofollow`) |
+| `assets/fonts/` | Self-hosted Geist and Geist Mono used by the live site, plus older faces kept from earlier directions |
+| `assets/plates/` | Urge Walk day and evening iPhone plates and icons |
+| `favicon.svg`, `apple-touch-icon.png`, `og-image.png`, `icons/`, `manifest.webmanifest` | Favicon, touch icon, link-preview image, PWA icons |
+| `CNAME` | `dariustatum.com` |
+| `robots.txt` | `Allow: /` |
+| `sitemap.xml` | `/` and `/privacy.html` |
+| `tools/` | Local quality check (`check.sh`, `check.mjs`). Not part of the live site |
+| `docs/` | Working documents. `docs/product/DESIGN-PRINCIPLES.md` is the source of truth |
+| `archive/long-exposure-2026-11/` | The Nov 9 Long Exposure homepage and its `assets/long-exposure/` footage, archived Nov 29, 2026 |
 | `archive/legacy-site/` | The pre-voyage multi-page site, archived 2026-10-20 |
-| `assets/`, `previews/` | Self-hosted fonts and licences, legacy assets and screenshots |
+| `prototypes/` | Earlier prototypes (Long Exposure, The Rebuild), not the live site |
+| `previews/` | Screenshots from earlier work |
+
+## Live site, as shipped Nov 30, 2026
+
+- **Contact:** `mailto:dariusdtatum@gmail.com` on the home and privacy
+  footers. `tools/check.mjs` allows only that exact address. Any other
+  Google mail address in tracked files still fails the check.
+- **Indexing:** the `noindex, nofollow` meta tags are removed from
+  `index.html` and `privacy.html`. `robots.txt` is `Allow: /`. `404.html`
+  stays `noindex, nofollow`.
+- **Status lines on the page, which must stay true:**
+  - Urge Walk: iPhone · In development. Premium pricing is written as TBD.
+  - Fitness app: In planning · Early days
+  - Christian game: In planning · Early days
+- Terracotta (`#863620` / `#e0856d`) is reserved for Urge Walk links.
+- `prefers-reduced-motion` is honoured. Tap targets are at least 44px.
+- Every visible control does something: Stock, Inspect iPhone plates
+  (`<details>`), Visit urgewalk.app, Contact, Privacy, Home.
+
+## Quality check
+
+`npm run check` fails on any of these:
+
+- axe violations at 390px or 1440px
+- Lighthouse mobile accessibility under 95
+- a broken internal link or asset
+- a console error
+- horizontal overflow at 390px
+- a Google mail address other than `dariusdtatum@gmail.com` in tracked files
+
+Launch check, Nov 30, 2026, 12:05 AM ET, on commit `d95c01f`: PASS. axe 0
+violations; Lighthouse mobile Performance 99, Accessibility 100, Best
+Practices 100, SEO 100. Darius confirmed the live site looks right on his
+iPhone the same night. Safari and VoiceOver were not checked in that run.
+
+Do not add a GitHub Action for the check while the Actions minutes limit is
+in effect.
+
+## History
+
+The notes below are kept for history. They do not describe the live site.
+
+### Current as of Nov 9, 2026 (superseded Nov 29)
+
+The homepage was Long Exposure: a misty sea in 4K motion (Pixabay footage,
+self-hosted Geist fonts), live at dariustatum.com, still noindex. That page
+and its footage now live in `archive/long-exposure-2026-11/`. Prototypes
+(Long Exposure, The Rebuild) are on branch `design-direction-groundwork`;
+the ten improvement rounds are in
+`docs/audits/2026-11-09-improvement-rounds.md`.
+
+### Direction update (Oct 22, 2026, Darius's call)
+
+The site now carries his own name. Stills over motion — real photographs,
+free to use, sourced from Pixabay; the header shape, the colours and the
+rotating compass star stay; the voyage legs (Departure, The Open Sea,
+Harbors, Arrival) are retired; the page no longer sells or invites an
+experience — it records the work, at whose foundation is sophisticated
+calm. The v43–v53 direction documented below is superseded by this note.
+The custom domain, when bought, will be dariustatum.com (verified
+unregistered Oct 22, 2026); the November checklist below applies to that
+domain. The repo itself was renamed to `dariustatum` the same evening —
+the old repo URL redirects to the new one — and the favicon and PWA icons
+are now the still gold compass star on night blue.
+
+**Photographs (provenance):** the hero is Pixabay photo
+`lighthouse-3973197` (lighthouse in ice, lamp lit) and the second still is
+`sea-4257204` (red sun, distant ship) — both free to use, including
+commercially, under the Pixabay Content License; no attribution is
+required (the footer credits the source as a courtesy). Two more chosen
+stills are held in reserve: `sailboat-9597523` and `anchored-1850849`.
+
+**Live preview, as of that note:** https://dariustatum.com/ (domain bought
+Nov 9, 2026 on Cloudflare; still noindex at the time)
+(GitHub Pages; pushing to `main` redeploys. Pre-launch, so it is not indexed.)
 
 ## Locked direction (approved Oct 22, 2026)
 
 *Superseded the same evening by Darius's direction update at the top of
-this file; kept here for history.*
+this file; kept here for history. The live site since Nov 30, 2026 is The
+Paperback Colophon, not this layout.*
 
 Keep this focus. Changes should refine within it, not redirect it.
 
@@ -94,6 +173,9 @@ Keep this focus. Changes should refine within it, not redirect it.
 - **Colophon:** restored under its compass star, on the hairline rules.
 
 ## Header and Appearance menu
+
+*Describes the Oct 22 page, not the live Colophon. The live header is the
+name, a hairline and the Stock control.*
 
 The header holds the brand, four leg links and the Appearance button. Every
 control in the menu does something visible:
@@ -135,33 +217,33 @@ caches) at 390, 1024, 1280 and 1920px, light and dark:
   colours, ≤ 6 header controls, ≤ 20 visible buttons, ≤ 2 running animations.
 
 The Playwright scripts live outside this repo; the list above is the bar.
+`npm run check` in this repo is the gate that must PASS before `main`.
 
 ## Truthful claims
 
 Copy states only what is true today. No invented numbers, users or dates.
-Current status lines:
+See "Live site, as shipped Nov 30, 2026" for the status lines currently on
+the page. Do not put a Premium price on the site until the page copy is
+updated to match a price Darius has locked.
 
-- **Urge Walk:** In development · iPhone, December 2026 · core features free ·
-  $4.99/month premium · no ads
-- **Fitness app:** In planning (no date)
-- **Christian game:** In planning · all ages
+## Pre-launch state (closed Nov 30, 2026)
 
-## Pre-launch state
+These were the pre-launch rules. They no longer apply, except that
+`404.html` stays `noindex, nofollow`.
 
-- `<meta name="robots" content="noindex, nofollow">` is on the pages.
-- `robots.txt` says `Disallow: /`.
-- The contact address is the placeholder `hello@example.com`.
-- `CNAME` is `dariustatum.com` (connected Nov 9, 2026, before launch; noindex still on).
+- `<meta name="robots" content="noindex, nofollow">` was on the pages.
+- `robots.txt` said `Disallow: /`.
+- The contact address was the placeholder `hello@example.com`.
+- `CNAME` is `dariustatum.com` (connected Nov 9, 2026).
 - `404.html` links use root paths (`/`, `/privacy.html`).
 - The canonical, `og:url`, `og:image` and `twitter:image` tags use `https://dariustatum.com/`.
 
 ## November launch checklist
 
 - [x] Restore the `CNAME` file (`dariustatum.com`) and set the custom domain in Pages.
-- [ ] Remove the `noindex, nofollow` meta tags.
-- [ ] Change `robots.txt` to allow crawling and list the sitemap.
-- [ ] Replace `hello@example.com` with the real studio address everywhere.
-- [ ] Fix the 404 paths: `/dariustatum/…` becomes `/…` on the custom domain.
-- [ ] Update the description and link tags (canonical, og, twitter, sitemap)
-      to the final dariustatum.com URLs and check the preview image.
-- [ ] Bump the service worker cache and run the full QA bar on the domain.
+- [x] Remove the `noindex, nofollow` meta tags from `index.html` and `privacy.html` (Nov 30, 2026). `404.html` stays noindex.
+- [x] Change `robots.txt` to `Allow: /` (Nov 30, 2026). `sitemap.xml` lists `/` and `/privacy.html`.
+- [x] Replace `hello@example.com` with the real contact, `mailto:dariusdtatum@gmail.com` (Nov 30, 2026).
+- [x] 404 paths are root paths on the custom domain.
+- [x] Description and link tags (canonical, og, twitter, sitemap) use dariustatum.com URLs.
+- [x] Service worker bumped to `dariustatum-v73` and `npm run check` PASS before pushing `main` (Nov 30, 2026).

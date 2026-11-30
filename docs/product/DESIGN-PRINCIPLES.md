@@ -1,5 +1,39 @@
 # Design principles: dariustatum.com
 
+**Current, Nov 30, 2026: The Paperback Colophon is the live site.** Darius
+chose it on Nov 29, 2026 ("01 - Paperback Colophon is the best out of the
+three. It's enough.") and it shipped to `main` that night. Long Exposure,
+chosen Nov 9, is archived at `archive/long-exposure-2026-11/`. The Nov 9
+notes below are kept as history. Where they disagree with this section,
+this section wins.
+
+## Live direction: The Paperback Colophon
+
+- One literary sheet, about 39rem / 62ch, on warm rag paper by day
+  (`#f4efe4`) and charcoal by evening (`#171512`).
+- Type: Iowan Old Style / Palatino, with self-hosted Geist and Geist Mono.
+- Terracotta (`#863620` / `#e0856d`) is reserved for Urge Walk. Do not
+  spread it through the UI.
+- Stock switches the Urge Walk plates between day and evening for the
+  current tab only (`sessionStorage` key `dt-stock`). With no choice, the
+  plates follow `prefers-color-scheme`. Honour `prefers-reduced-motion`.
+  Tap targets at least 44px.
+- Every visible control does something. Do not add a control that does
+  nothing.
+- Copy states only what is true today. Status lines and Premium wording
+  must match the live page. Do not invent a price, a date or a user count.
+- Never mention Darius's personal recovery on the site.
+- Do not copy other sites' wording or layouts. References are studied, never
+  reproduced.
+- Public contact is `mailto:dariusdtatum@gmail.com`. Search indexing is on
+  for `index.html` and `privacy.html`. `404.html` stays `noindex, nofollow`.
+- Service worker cache is `dariustatum-v73`. Bump `dariustatum-vNN` only
+  when a deploy changes cached site files. `npm run check` must PASS before
+  pushing `main`. Never use ports `8799` or `8811`.
+- Small, verified site fixes may merge without asking once tests and checks
+  pass and proof is shown. A new page, a design change or any spending
+  still needs Darius's OK.
+
 Set by Darius on 2026-11-09, replacing the fixed creative direction used for the
 first ten improvement rounds (PR #1).
 
@@ -32,11 +66,15 @@ Open questions he put on the table: larger than life or minimal, or both; someth
 have done or something many have done; thinking outside the box; nothing like earlier
 versions; completely anew.
 
-## Standing project facts (unchanged)
+## Standing project facts (Nov 9, 2026; partly superseded)
 
 - Real photography; Pixabay is the house source; no people in visuals; commercially
-  usable assets only; nothing from Adobe.
-- `noindex, nofollow` until launch; contact stays the `hello@example.com` placeholder.
+  usable assets only; nothing from Adobe. The live Colophon does not use a
+  Pixabay photograph. Its plates are the Urge Walk iPhone screens.
+- Indexing and contact, as of Nov 30, 2026: search indexing is on;
+  contact is `mailto:dariusdtatum@gmail.com`. The old `noindex, nofollow`
+  and `hello@example.com` placeholder no longer apply, except that
+  `404.html` stays noindex.
 
 ## How direction is chosen now
 
@@ -51,12 +89,14 @@ first, then rounds against it:
 3. Two or three directions designed as frames (Figma), compared, one chosen.
 4. Build and rounds in code against the chosen design.
 
-## Chosen path (2026-11-09)
+## Chosen path (2026-11-09; superseded Nov 29, 2026)
 
 Two prototypes were built in `prototypes/`: Long Exposure (press and hold until a restless
 photograph settles) and The Rebuild (24 numbered parts fit into place as you scroll).
-Darius: "Both speak to me but Long Exposure is the better path." Long Exposure is the
-direction; The Rebuild stays as a reference.
+Darius: "Both speak to me but Long Exposure is the better path." Long Exposure was the
+direction from Nov 9 until Nov 29. The Rebuild stays as a reference. On Nov 29 Darius
+chose The Paperback Colophon as the live site, and Long Exposure was archived at
+`archive/long-exposure-2026-11/`.
 
 ## Premium, with the tools we have (Darius, 2026-11-09)
 
@@ -67,6 +107,9 @@ direction; The Rebuild stays as a reference.
   Pixabay has them. Reduce Motion stays (an accessibility setting, not an old-phone fallback).
 - The Urge Walk app's motion is built in the Expo app until the Mac mini arrives.
 - Homepage: Long Exposure replaced the chart site (v70). The old page is in git history.
+- Nov 30, 2026: The Paperback Colophon replaced Long Exposure on the live
+  site (service worker `dariustatum-v73`). Long Exposure is in
+  `archive/long-exposure-2026-11/` and in git history.
 
 ## Working agreement (Darius, 2026-11-09)
 
