@@ -46,7 +46,7 @@
   <div class="sheet">
     <header class="running-head">
       <span class="studio-mark">Darius Tatum</span>
-      <button type="button" class="stock-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch paper stock between day and evening">
+      <button type="button" class="stock-toggle" id="themeToggle" aria-pressed="false" aria-label="Stock · By day. Switch paper stock between day and evening">
         <span class="stock-dot" aria-hidden="true"></span>
         <span id="themeLabel">Stock · By day</span>
       </button>
@@ -205,8 +205,12 @@
       function applyStock(mode, persist) {
         var next = mode === 'evening' ? 'evening' : 'day';
         root.setAttribute('data-theme', next);
-        if (label) label.textContent = next === 'evening' ? 'Stock · At evening' : 'Stock · By day';
-        if (btn) btn.setAttribute('aria-pressed', next === 'evening' ? 'true' : 'false');
+        var stockText = next === 'evening' ? 'Stock · At evening' : 'Stock · By day';
+        if (label) label.textContent = stockText;
+        if (btn) {
+          btn.setAttribute('aria-pressed', next === 'evening' ? 'true' : 'false');
+          btn.setAttribute('aria-label', stockText + '. Switch paper stock between day and evening');
+        }
         darkSources.forEach(function (src) {
           src.setAttribute('media', next === 'evening' ? 'all' : 'not all');
         });
