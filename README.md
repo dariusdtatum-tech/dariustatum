@@ -7,7 +7,8 @@ redeploys https://dariustatum.com/.
 
 **Current (Nov 30, 2026): The Paperback Colophon is live.** Darius chose
 it on Nov 29 ("01 - Paperback Colophon is the best out of the three. It's
-enough.") and it shipped to `main` the same night. Read
+enough.") and it shipped to `main` that night. Later on Nov 30 he asked
+to take the AI Studio polish notes and put them live. Read
 `docs/product/DESIGN-PRINCIPLES.md` first; it is the source of truth.
 
 It is one literary sheet, about 39rem / 62ch wide, on warm rag paper by
@@ -50,7 +51,7 @@ npm run check
 |---|---|
 | `index.html` | Studio home: the Colophon sheet |
 | `style.css` | Shared design tokens and layout for index, privacy and 404 |
-| `sw.js` | Service worker, cache-first. Current cache is `dariustatum-v73`, which evicts the v72 Long Exposure cache. Bump `dariustatum-vNN` only when a deploy changes cached site files |
+| `sw.js` | Service worker, cache-first. Current cache is `dariustatum-v75`, which evicts the v74 cache. Bump `dariustatum-vNN` only when a deploy changes cached site files |
 | `privacy.html` | Privacy page for this site only; Urge Walk has its own |
 | `404.html` | Standalone not-found page (kept `noindex, nofollow`) |
 | `assets/fonts/` | Self-hosted Geist and Geist Mono used by the live site, plus older faces kept from earlier directions |
@@ -75,13 +76,19 @@ npm run check
   `index.html` and `privacy.html`. `robots.txt` is `Allow: /`. `404.html`
   stays `noindex, nofollow`.
 - **Status lines on the page, which must stay true:**
-  - Urge Walk: iPhone · In development. Premium pricing is written as TBD.
-  - Fitness app: In planning · Early days
-  - Christian game: In planning · Early days
+  - Urge Walk: iPhone · In development
+  - Untitled strength instrument: In planning · Early days
+  - Untitled interactive world: In planning · Early days
+- The Colophon & Practice paragraph ends “pricing is plain and upfront.”
+  It does not name a Premium price or say TBD.
 - Terracotta (`#863620` / `#e0856d`) is reserved for Urge Walk links.
 - `prefers-reduced-motion` is honoured. Tap targets are at least 44px.
 - Every visible control does something: Stock, Inspect iPhone plates
   (`<details>`), Visit urgewalk.app, Contact, Privacy, Home.
+- The Nov 30 AI Studio polish: 01 aligns with the Urge Walk icon; the
+  Stock control has a sun/moon cue; 02 and 03 use lighter title weight;
+  the manifest uses `display: browser` so the studio homepage does not
+  prompt browser installation; the fleuron meets WCAG AA contrast.
 
 ## Quality check
 
@@ -246,4 +253,5 @@ These were the pre-launch rules. They no longer apply, except that
 - [x] Replace `hello@example.com` with the real contact, `mailto:dariusdtatum@gmail.com` (Nov 30, 2026).
 - [x] 404 paths are root paths on the custom domain.
 - [x] Description and link tags (canonical, og, twitter, sitemap) use dariustatum.com URLs.
-- [x] Service worker bumped to `dariustatum-v73` and `npm run check` PASS before pushing `main` (Nov 30, 2026).
+- [x] Service worker bumped to `dariustatum-v73` and `npm run check` PASS before pushing `main` (Nov 30, 2026, Colophon launch).
+- [x] AI Studio polish shipped; service worker bumped to `dariustatum-v75` and `npm run check` PASS before pushing `main` (Nov 30, 2026).

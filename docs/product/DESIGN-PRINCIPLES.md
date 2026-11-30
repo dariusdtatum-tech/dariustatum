@@ -2,7 +2,8 @@
 
 **Current, Nov 30, 2026: The Paperback Colophon is the live site.** Darius
 chose it on Nov 29, 2026 ("01 - Paperback Colophon is the best out of the
-three. It's enough.") and it shipped to `main` that night. Long Exposure,
+three. It's enough.") and it shipped to `main` that night. Later on Nov 30
+he asked to take the AI Studio polish notes and put them live. Long Exposure,
 chosen Nov 9, is archived at `archive/long-exposure-2026-11/`. The Nov 9
 notes below are kept as history. Where they disagree with this section,
 this section wins.
@@ -22,12 +23,16 @@ this section wins.
   nothing.
 - Copy states only what is true today. Status lines and Premium wording
   must match the live page. Do not invent a price, a date or a user count.
+  Urge Walk is iPhone · In development. 02 is Untitled strength instrument
+  and 03 is Untitled interactive world, both In planning · Early days. The
+  Colophon paragraph ends “pricing is plain and upfront.” Do not put a
+  Premium price or a TBD footnote on this site.
 - Never mention Darius's personal recovery on the site.
 - Do not copy other sites' wording or layouts. References are studied, never
   reproduced.
 - Public contact is `mailto:dariusdtatum@gmail.com`. Search indexing is on
   for `index.html` and `privacy.html`. `404.html` stays `noindex, nofollow`.
-- Service worker cache is `dariustatum-v73`. Bump `dariustatum-vNN` only
+- Service worker cache is `dariustatum-v75`. Bump `dariustatum-vNN` only
   when a deploy changes cached site files. `npm run check` must PASS before
   pushing `main`. Never use ports `8799` or `8811`.
 - Small, verified site fixes may merge without asking once tests and checks
@@ -108,7 +113,8 @@ chose The Paperback Colophon as the live site, and Long Exposure was archived at
 - The Urge Walk app's motion is built in the Expo app until the Mac mini arrives.
 - Homepage: Long Exposure replaced the chart site (v70). The old page is in git history.
 - Nov 30, 2026: The Paperback Colophon replaced Long Exposure on the live
-  site (service worker `dariustatum-v73`). Long Exposure is in
+  site (service worker `dariustatum-v73`). Later that day the AI Studio
+  polish shipped (service worker `dariustatum-v75`). Long Exposure is in
   `archive/long-exposure-2026-11/` and in git history.
 
 ## Working agreement (Darius, 2026-11-09)

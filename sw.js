@@ -1,9 +1,9 @@
 /* ============================================================================
    DARIUS TATUM — ZERO-DEPENDENCY OFFLINE SERVICE WORKER
    100% On-Device Cache-First Architecture · Zero Analytics or Tracking Beacons
-   Bumped to v74 for AI Studio polish (evicts v73 Colophon cache)
+   Bumped to v75 for AI Studio polish titles (evicts v74 cache)
    ============================================================================ */
-const CACHE_NAME = 'dariustatum-v74';
+const CACHE_NAME = 'dariustatum-v75';
 const CORE_ASSETS = [
   './',
   './index.html',
