@@ -106,6 +106,11 @@ a:focus-visible, button:focus-visible {
 .frame { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
 .print { position: absolute; inset: 0; overflow: hidden; }
 .print img { width: 100%; height: 100%; object-fit: cover; }
+/* A soft fade at the foot of each print keeps the quote readable over bright skies and fog. */
+.print::after {
+  content: ""; position: absolute; inset: 45% 0 0 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(15, 14, 13, 0.62), rgba(15, 14, 13, 0));
+}
 .count, .credit {
   position: absolute; z-index: 2;
   font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
@@ -125,6 +130,7 @@ a:focus-visible, button:focus-visible {
 }
 .quote blockquote { margin: 0; }
 .quote p span { display: block; text-wrap: balance; }
+.quote-long p { font-size: clamp(28px, 3.9vw, 54px); line-height: 1.08; }
 .quote p {
   margin: 0;
   font-family: var(--serif); font-weight: 400; font-style: italic;

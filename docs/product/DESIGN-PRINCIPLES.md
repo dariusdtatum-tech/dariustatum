@@ -21,8 +21,9 @@ disagree with this section, this section wins.
   (`#0f0e0d`) with paper-white type (`#f6f1e7`). No colour toggle.
 - Type: self-hosted Cormorant Garamond (name, headings, the quote) and
   Geist (everything else). No outside font or image requests.
-- The quote is about the perseverance of man: Isaiah 40:31, King James
-  Version (D390). Never use "calm, steady" or
+- Each photo carries its own quote on the perseverance of man (D391):
+  1 Isaiah 40:31 KJV (D390), 2 Tennyson, Ulysses, 3 Hebrews 12:1 KJV,
+  4 Faulkner, Nobel speech 1950, 5 Marcus Aurelius, Meditations 4.49. Never use "calm, steady" or
   "Calm, steady instruments for everyday life" anywhere on the site.
 - Without JavaScript, or with Reduce Motion on, every photo is a plain
   full-screen still: nothing grows. The quote fades in but stays readable
