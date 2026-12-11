@@ -1,43 +1,43 @@
 # Design principles: dariustatum.com
 
-**Current, Nov 30, 2026: The Paperback Colophon is the live site.** Darius
-chose it on Nov 29, 2026 ("01 - Paperback Colophon is the best out of the
-three. It's enough.") and it shipped to `main` that night. Later on Nov 30
-he asked to take the AI Studio polish notes and put them live. Long Exposure,
-chosen Nov 9, is archived at `archive/long-exposure-2026-11/`. The Nov 9
-notes below are kept as history. Where they disagree with this section,
-this section wins.
+**Current, Dec 11, 2026: Prints is the live site** (D388, D389 in the
+Urge Walk DECISIONS). Darius asked for "a cinematic photo still kind of,
+minimalist vibe, with sophisticated typography over the photos", picked
+"Prints grow", and dropped the calm, steady wording: "I don't want the calm,
+steady words on it. I'd like a quote of the perseverance of man". The
+Paperback Colophon (Nov 29 to Dec 11) is archived at
+`archive/paperback-colophon-2026-11/`, and Long Exposure at
+`archive/long-exposure-2026-11/`. Older notes below are history; where they
+disagree with this section, this section wins.
 
-## Live direction: The Paperback Colophon
+## Live direction: Prints
 
-- One literary sheet, about 39rem / 62ch, on warm rag paper by day
-  (`#f4efe4`) and charcoal by evening (`#171512`).
-- Type: Iowan Old Style / Palatino, with self-hosted Geist and Geist Mono.
-- Terracotta (`#863620` / `#e0856d`) is reserved for Urge Walk. Do not
-  spread it through the UI.
-- Stock switches the Urge Walk plates between day and evening for the
-  current tab only (`sessionStorage` key `dt-stock`). With no choice, the
-  plates follow `prefers-color-scheme`. Honour `prefers-reduced-motion`.
-  Tap targets at least 44px.
-- Every visible control does something. Do not add a control that does
-  nothing.
-- Copy states only what is true today. Status lines and Premium wording
-  must match the live page. Do not invent a price, a date or a user count.
-  Urge Walk is iPhone · In development. 02 is Untitled strength instrument
-  and 03 is Untitled interactive world, both In planning · Early days. The
-  Colophon paragraph ends “pricing is plain and upfront.” Do not put a
-  Premium price or a TBD footnote on this site.
-- Never mention Darius's personal recovery on the site.
-- Do not copy other sites' wording or layouts. References are studied, never
-  reproduced.
+- Five landscape photographs shot on 35mm film, never film effects added by
+  us. Each starts as a small print and grows to full screen as you scroll.
+  All five are free under the Unsplash License and credited on the page:
+  Mick Haupt, Simon Peel, Mariia Forest, Anna Didenko, Mariya Oliynyk. A
+  new photo needs the same: shot on film, free to use, credited.
+- His name sits top left with Urge Walk beside it. The page is dark
+  (`#0f0e0d`) with paper-white type (`#f6f1e7`). No colour toggle.
+- Type: self-hosted Cormorant Garamond (name, headings, the quote) and
+  Geist (everything else). No outside font or image requests.
+- The quote is about the perseverance of man: Isaiah 40:31, King James
+  Version (D390). Never use "calm, steady" or
+  "Calm, steady instruments for everyday life" anywhere on the site.
+- Without JavaScript, or with Reduce Motion on, every photo is a plain
+  full-screen still: nothing grows. The quote fades in but stays readable
+  to screen readers; photo credit links are hidden until they show.
+- Copy states only what is true today. Urge Walk is on the App Store for
+  iPhone and Apple Watch. 02 Untitled strength instrument and 03 Untitled
+  interactive world are In planning · Early days. No prices, dates or user
+  counts. Never mention Darius's personal recovery.
 - Public contact is `mailto:dariusdtatum@gmail.com`. Search indexing is on
-  for `index.html` and `privacy.html`. `404.html` stays `noindex, nofollow`.
-- Service worker cache is `dariustatum-v75`. Bump `dariustatum-vNN` only
-  when a deploy changes cached site files. `npm run check` must PASS before
-  pushing `main`. Never use ports `8799` or `8811`.
-- Small, verified site fixes may merge without asking once tests and checks
-  pass and proof is shown. A new page, a design change or any spending
-  still needs Darius's OK.
+  for `index.html` and `privacy.html`; archives and `404.html` are
+  `noindex, nofollow`.
+- Service worker cache is `dariustatum-v76`. Bump it only when a deploy
+  changes cached files. `npm run check` must PASS before pushing `main`.
+  Never use ports `8799` or `8811`.
+- A new page, a design change or any spending needs Darius's OK. He merges.
 
 Set by Darius on 2026-11-09, replacing the fixed creative direction used for the
 first ten improvement rounds (PR #1).

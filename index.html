@@ -3,259 +3,237 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Darius Tatum — Calm, steady software for everyday life</title>
-<meta name="description" content="Darius Tatum — An independent software studio of one making calm, steady instruments for everyday life." />
+<title>Darius Tatum — Independent software studio</title>
+<meta name="description" content="Darius Tatum is an independent software studio of one. Maker of Urge Walk for iPhone and Apple Watch." />
 <link rel="canonical" href="https://dariustatum.com/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Darius Tatum" />
-<meta property="og:title" content="Darius Tatum — Calm, steady software for everyday life" />
-<meta property="og:description" content="An independent software studio of one making calm, steady instruments for everyday life." />
+<meta property="og:title" content="Darius Tatum — Independent software studio" />
+<meta property="og:description" content="An independent software studio of one. Maker of Urge Walk for iPhone and Apple Watch." />
 <meta property="og:url" content="https://dariustatum.com/" />
 <meta property="og:image" content="https://dariustatum.com/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Darius Tatum — Calm, steady instruments for everyday life" />
+<meta property="og:image:alt" content="Darius Tatum, independent software studio" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Darius Tatum — Calm, steady software for everyday life" />
-<meta name="twitter:description" content="An independent software studio of one making calm, steady instruments for everyday life." />
+<meta name="twitter:title" content="Darius Tatum — Independent software studio" />
+<meta name="twitter:description" content="An independent software studio of one. Maker of Urge Walk for iPhone and Apple Watch." />
 <meta name="twitter:image" content="https://dariustatum.com/og-image.png" />
-<meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#f4efe4" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#171512" media="(prefers-color-scheme: dark)" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0f0e0d" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-<link rel="preload" href="./assets/fonts/geist-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="./style.css" />
-<script>
-  (function () {
-    var d = document.documentElement;
-    d.classList.add('js');
-    try {
-      var saved = sessionStorage.getItem('dt-stock');
-      if (saved === 'day' || saved === 'evening') {
-        d.setAttribute('data-theme', saved);
-      }
-    } catch (e) {}
-  })();
-</script>
+<link rel="preload" href="./assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" as="image" href="./assets/prints/01-castle-2000.jpg" imagesrcset="./assets/prints/01-castle-1100.jpg 1100w, ./assets/prints/01-castle-2000.jpg 2000w" imagesizes="100vw" />
+<link rel="stylesheet" href="./prints.css" />
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#work">Skip to work</a>
 
-  <div class="sheet">
-    <header class="running-head">
-      <span class="studio-mark">Darius Tatum</span>
-      <button type="button" class="stock-toggle" id="themeToggle" aria-pressed="false" aria-label="Stock · By day. Switch paper stock between day and evening">
-        <span class="stock-cue" aria-hidden="true">
-          <svg class="stock-cue-sun" viewBox="0 0 16 16" width="13" height="13" fill="none" focusable="false">
-            <circle cx="8" cy="8" r="2.35" fill="currentColor" />
-            <path stroke="currentColor" stroke-width="1.15" stroke-linecap="round" d="M8 2.15v1.35M8 12.5v1.35M2.15 8h1.35M12.5 8h1.35M4.05 4.05l.95.95M11 11l.95.95M11.95 4.05l-.95.95M5 11l-.95.95" />
-          </svg>
-          <svg class="stock-cue-moon" viewBox="0 0 16 16" width="13" height="13" fill="currentColor" focusable="false">
-            <path d="M10.05 2.6a5.85 5.85 0 1 0 3.55 10.15 6.15 6.15 0 1 1-3.55-10.15z" />
-          </svg>
-        </span>
-        <span id="themeLabel">Stock · By day</span>
-      </button>
-    </header>
+  <header class="head">
+    <div class="mark">
+      <h1 class="name"><a href="./">Darius Tatum</a></h1>
+      <a class="caps" href="https://urgewalk.app/">Urge Walk</a>
+    </div>
+    <nav class="nav" aria-label="Sections">
+      <a class="caps" href="#work">Work</a>
+      <a class="caps" href="#about">About</a>
+    </nav>
+  </header>
 
-    <main id="main">
-      <section class="intro" aria-label="Studio introduction">
-        <h1>Calm, steady instruments for everyday life.</h1>
-        <p>An independent software studio of one. Each instrument is built slowly, kept local-first, and priced honestly — with no ads, ever.</p>
-      </section>
-
-      <section id="work" aria-labelledby="instrumentsHeading">
-        <div class="section-head">
-          <h2 id="instrumentsHeading">Instruments</h2>
-          <span class="section-meta">01–03</span>
+  <main>
+    <ol class="prints" aria-label="Photographs">
+      <li class="track">
+        <div class="frame">
+          <div class="print">
+            <img src="./assets/prints/01-castle-2000.jpg" srcset="./assets/prints/01-castle-1100.jpg 1100w, ./assets/prints/01-castle-2000.jpg 2000w" sizes="100vw" width="2000" height="1333" fetchpriority="high" data-mpos="74% 50%" alt="A stone castle on a small island in a loch, hills behind it, at sunset" />
+          </div>
+          <span class="count" aria-hidden="true">01 / 05</span>
+          <figure class="quote">
+            <blockquote><p><span>They shall run, and not be weary;</span> <span>and they shall walk, and not faint.</span></p></blockquote>
+            <figcaption><cite>Isaiah 40:31</cite> · King James Version</figcaption>
+          </figure>
+          <p class="credit">Photo by <a href="https://unsplash.com/photos/brown-and-green-mountain-beside-body-of-water-during-daytime-gQOOuC_ZX7c" rel="noopener">Mick Haupt</a></p>
         </div>
+      </li>
+      <li class="track">
+        <div class="frame">
+          <div class="print">
+            <img src="./assets/prints/02-fog-2000.jpg" srcset="./assets/prints/02-fog-1100.jpg 1100w, ./assets/prints/02-fog-2000.jpg 2000w" sizes="100vw" width="2000" height="1338" loading="lazy" decoding="async" alt="Snow-streaked mountains fading into fog above a flat valley" />
+          </div>
+          <span class="count" aria-hidden="true">02 / 05</span>
+          <p class="credit">Photo by <a href="https://unsplash.com/photos/landscape-photo-of-mountain-covered-with-snow-and-fog-ZN-XuAa9Ts8" rel="noopener">Simon Peel</a></p>
+        </div>
+      </li>
+      <li class="track">
+        <div class="frame">
+          <div class="print">
+            <img src="./assets/prints/03-ridges-2000.jpg" srcset="./assets/prints/03-ridges-1100.jpg 1100w, ./assets/prints/03-ridges-2000.jpg 2000w" sizes="100vw" width="2000" height="1326" loading="lazy" decoding="async" alt="Hazy green mountain ridges under a pale sky" />
+          </div>
+          <span class="count" aria-hidden="true">03 / 05</span>
+          <p class="credit">Photo by <a href="https://unsplash.com/photos/green-mountains-under-white-sky-during-daytime-CRaBFw1baJI" rel="noopener">Mariia Forest</a></p>
+        </div>
+      </li>
+      <li class="track">
+        <div class="frame">
+          <div class="print">
+            <img src="./assets/prints/04-road-2000.jpg" srcset="./assets/prints/04-road-1100.jpg 1100w, ./assets/prints/04-road-2000.jpg 2000w" sizes="100vw" width="2000" height="1351" loading="lazy" decoding="async" alt="A mountain road leading toward the snowy Swiss Alps" />
+          </div>
+          <span class="count" aria-hidden="true">04 / 05</span>
+          <p class="credit">Photo by <a href="https://unsplash.com/photos/gray-concrete-road-near-green-trees-and-mountain-during-daytime-bfYyTiFEtXc" rel="noopener">Anna Didenko</a></p>
+        </div>
+      </li>
+      <li class="track">
+        <div class="frame">
+          <div class="print">
+            <img src="./assets/prints/05-dolomites-2000.jpg" srcset="./assets/prints/05-dolomites-1100.jpg 733w, ./assets/prints/05-dolomites-2000.jpg 1333w" sizes="100vw" width="1333" height="2000" loading="lazy" decoding="async" data-pos="50% 40%" alt="Rocky Dolomite peaks above a field of white daisies" />
+          </div>
+          <span class="count" aria-hidden="true">05 / 05</span>
+          <p class="credit">Photo by <a href="https://unsplash.com/photos/a-field-of-wildflowers-with-a-mountain-in-the-background-C6IApm7jzlA" rel="noopener">Mariya Oliynyk</a></p>
+        </div>
+      </li>
+    </ol>
 
-        <ol class="index-list">
-          <li class="index-item">
-            <div class="item-grid">
-              <span class="item-num is-primary">01</span>
-              <div>
-                <div class="urge-header">
-                  <picture>
-                    <source data-stock-dark media="(prefers-color-scheme: dark)" srcset="./assets/plates/urge-walk-icon-evening.png" />
-                    <img
-                      class="app-icon"
-                      src="./assets/plates/urge-walk-icon-day.png"
-                      width="46"
-                      height="46"
-                      alt="Urge Walk Field Book app icon"
-                    />
-                  </picture>
-                  <div class="item-title-row">
-                    <h3 class="item-title">Urge Walk</h3>
-                    <span class="item-status">iPhone · In development</span>
-                  </div>
-                </div>
-                <p class="item-copy">Urges pass, like waves. This is the app for the next few minutes — ride out an urge with a short walk, a breath, or a few senses.</p>
-                <div class="item-actions">
-                  <a class="urge-link" href="https://urgewalk.app/" rel="noopener">Visit urgewalk.app <span aria-hidden="true">→</span></a>
-                  <details class="plate-disclosure">
-                    <summary class="plate-summary">
-                      <span class="label-closed">Inspect iPhone plates</span>
-                      <span class="label-open">Hide iPhone plates</span>
-                    </summary>
-                    <div class="plate-drawer">
-                      <div class="plate-pair">
-                        <figure class="plate-figure">
-                          <picture>
-                            <source data-stock-dark media="(prefers-color-scheme: dark)" srcset="./assets/plates/urge-walk-home-evening.jpg" />
-                            <img
-                              class="plate-phone"
-                              src="./assets/plates/urge-walk-home-day.jpg"
-                              width="215"
-                              height="467"
-                              loading="lazy"
-                              decoding="async"
-                              alt="Urge Walk Home screen showing Plate I Room for today"
-                            />
-                          </picture>
-                          <figcaption class="plate-caption">Plate I · Home (“Room for today.”)</figcaption>
-                        </figure>
-                        <figure class="plate-figure">
-                          <picture>
-                            <source data-stock-dark media="(prefers-color-scheme: dark)" srcset="./assets/plates/urge-walk-walk-evening.jpg" />
-                            <img
-                              class="plate-phone"
-                              src="./assets/plates/urge-walk-walk-day.jpg"
-                              width="215"
-                              height="467"
-                              loading="lazy"
-                              decoding="async"
-                              alt="Urge Walk active ten-minute walk timer screen"
-                            />
-                          </picture>
-                          <figcaption class="plate-caption">Active Walk · 10-minute shore timer</figcaption>
-                        </figure>
-                      </div>
-                    </div>
-                  </details>
-                </div>
+    <div class="sheet">
+      <section class="section" id="work" aria-labelledby="workHeading">
+        <div class="section-head">
+          <h2 id="workHeading">Work</h2>
+          <span class="meta">01–03</span>
+        </div>
+        <ol class="work">
+          <li>
+            <span class="num" aria-hidden="true">01</span>
+            <div>
+              <div class="work-title">
+                <h3>Urge Walk</h3>
+                <span class="meta">iPhone and Apple Watch · On the App Store</span>
+              </div>
+              <p>Urges pass, like waves. Urge Walk is for the next few minutes: ride out an urge with a short walk, a breath, or a few senses.</p>
+              <div class="links">
+                <a href="https://apps.apple.com/app/id6835638172" rel="noopener">Download on the App Store</a>
+                <a href="https://urgewalk.app/" rel="noopener">Visit urgewalk.app</a>
               </div>
             </div>
           </li>
-
-          <li class="index-item is-planned">
-            <div class="item-grid">
-              <span class="item-num">02</span>
-              <div>
-                <div class="item-title-row">
-                  <h3 class="item-title">Untitled strength instrument</h3>
-                  <span class="item-status">In planning · Early days</span>
-                </div>
-                <p class="item-copy">Quiet strength and mobility tracking without streaks, leaderboards, or feeds.</p>
+          <li class="planned">
+            <span class="num" aria-hidden="true">02</span>
+            <div>
+              <div class="work-title">
+                <h3>Untitled strength instrument</h3>
+                <span class="meta">In planning · Early days</span>
               </div>
+              <p>Quiet strength and mobility tracking without streaks, leaderboards, or feeds.</p>
             </div>
           </li>
-
-          <li class="index-item is-planned">
-            <div class="item-grid">
-              <span class="item-num">03</span>
-              <div>
-                <div class="item-title-row">
-                  <h3 class="item-title">Untitled interactive world</h3>
-                  <span class="item-status">In planning · Early days</span>
-                </div>
-                <p class="item-copy">A thoughtful interactive world in early planning, shaped for all ages.</p>
+          <li class="planned">
+            <span class="num" aria-hidden="true">03</span>
+            <div>
+              <div class="work-title">
+                <h3>Untitled interactive world</h3>
+                <span class="meta">In planning · Early days</span>
               </div>
+              <p>A thoughtful interactive world in early planning, shaped for all ages.</p>
             </div>
           </li>
         </ol>
       </section>
 
-      <section id="about" aria-labelledby="practiceHeading">
+      <section class="section about" id="about" aria-labelledby="aboutHeading">
         <div class="section-head">
-          <h2 id="practiceHeading">Colophon &amp; Practice</h2>
-          <span class="section-meta">Studio of one</span>
+          <h2 id="aboutHeading">About</h2>
+          <span class="meta">Studio of one</span>
         </div>
-        <p class="notes-prose">Founded on <strong>calm, freedom, healing, and overcoming</strong>. Software here is written for longevity rather than engagement loops: your data remains on your device, updates respect your muscle memory, and pricing is plain and upfront.</p>
+        <p>An independent software studio of one, built on freedom, healing and overcoming.</p>
+        <p>Each instrument is built slowly and kept local-first: your data stays on your device, updates respect your muscle memory, and pricing is plain and upfront. No ads, ever.</p>
       </section>
 
-      <div class="scripture-block" role="region" aria-label="Scripture">
-        <span class="fleuron" aria-hidden="true">&#10087;</span>
-        <blockquote>
-          “He maketh the storm a calm, so that the waves thereof are still.”
-        </blockquote>
-        <cite>Psalm 107:29 · King James Version</cite>
-      </div>
-    </main>
-
-    <footer class="colophon-foot">
-      <nav class="foot-links" aria-label="Footer">
-        <a class="foot-link" href="mailto:dariusdtatum@gmail.com">Contact</a>
-        <a class="foot-link" href="./privacy.html">Privacy</a>
-      </nav>
-      <span>No trackers · no cookies</span>
-    </footer>
-  </div>
+      <footer class="foot">
+        <nav aria-label="Footer">
+          <a href="mailto:dariusdtatum@gmail.com">Contact</a>
+          <a href="./privacy.html">Privacy</a>
+        </nav>
+        <span>No trackers · no cookies</span>
+        <p class="credits">Photographs by Mick Haupt, Simon Peel, Mariia Forest, Anna Didenko and Mariya Oliynyk, on Unsplash.</p>
+      </footer>
+    </div>
+  </main>
 
   <script>
     (function () {
-      var root = document.documentElement;
-      var btn = document.getElementById('themeToggle');
-      var label = document.getElementById('themeLabel');
-      var darkSources = Array.prototype.slice.call(document.querySelectorAll('source[data-stock-dark]'));
-      var themeMetas = Array.prototype.slice.call(document.querySelectorAll('meta[name="theme-color"]'));
-      var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+      var tracks = Array.prototype.slice.call(document.querySelectorAll('.track'));
+      var ease = function (t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
 
-      function currentStock() {
-        var explicit = root.getAttribute('data-theme');
-        if (explicit === 'day' || explicit === 'evening') return explicit;
-        return (mq && mq.matches) ? 'evening' : 'day';
+      function still() { return reduce && reduce.matches; }
+
+      // The small print keeps the photograph's own shape.
+      function smallSize(img, W, H) {
+        var a = (img.naturalWidth || +img.getAttribute('width')) / (img.naturalHeight || +img.getAttribute('height'));
+        var h = Math.min(H * 0.5, (W * 0.62) / a), w = h * a;
+        if (W < 600) { w = Math.min(W * 0.72, H * 0.46 * a); h = w / a; }
+        return { w: w, h: h };
       }
 
-      function applyStock(mode, persist) {
-        var next = mode === 'evening' ? 'evening' : 'day';
-        root.setAttribute('data-theme', next);
-        var stockText = next === 'evening' ? 'Stock · At evening' : 'Stock · By day';
-        if (label) label.textContent = stockText;
-        if (btn) {
-          btn.setAttribute('aria-pressed', next === 'evening' ? 'true' : 'false');
-          btn.setAttribute('aria-label', stockText + '. Switch paper stock between day and evening');
-        }
-        darkSources.forEach(function (src) {
-          src.setAttribute('media', next === 'evening' ? 'all' : 'not all');
-        });
-        var hex = next === 'evening' ? '#171512' : '#f4efe4';
-        themeMetas.forEach(function (m) {
-          m.removeAttribute('media');
-          m.setAttribute('content', hex);
-        });
-        if (persist) {
-          try { sessionStorage.setItem('dt-stock', next); } catch (e) {}
-        }
+      function crop(img, mobile) {
+        img.style.objectPosition = (mobile && img.dataset.mpos) || img.dataset.pos || '50% 50%';
       }
 
-      applyStock(currentStock(), false);
-
-      if (btn) {
-        btn.addEventListener('click', function () {
-          applyStock(currentStock() === 'evening' ? 'day' : 'evening', true);
+      function clear() {
+        var mobile = window.innerWidth < 600;
+        tracks.forEach(function (tr) {
+          var pr = tr.querySelector('.print');
+          pr.removeAttribute('style');
+          crop(tr.querySelector('img'), mobile);
+          Array.prototype.forEach.call(tr.querySelectorAll('.credit, .quote, .count'), function (el) { el.removeAttribute('style'); });
         });
       }
 
-      if (mq && mq.addEventListener) {
-        mq.addEventListener('change', function (ev) {
-          try {
-            if (!sessionStorage.getItem('dt-stock')) {
-              applyStock(ev.matches ? 'evening' : 'day', false);
-            }
-          } catch (e) {
-            applyStock(ev.matches ? 'evening' : 'day', false);
+      var head = document.querySelector('.head'), sheet = document.querySelector('.sheet');
+
+      function frame() {
+        // Over the reading pages the head gets a solid backing, so text never runs under it.
+        head.classList.toggle('on-sheet', sheet.getBoundingClientRect().top <= head.offsetHeight);
+        if (still()) { clear(); return; }
+        var W = window.innerWidth, H = window.innerHeight, mobile = W < 600;
+        tracks.forEach(function (tr) {
+          var img = tr.querySelector('img'), pr = tr.querySelector('.print');
+          var r = tr.getBoundingClientRect(), span = r.height - H;
+          if (r.bottom < -H || r.top > H * 2) return;
+          var p = Math.min(1, Math.max(0, -r.top / (span * 0.75)));
+          var e = ease(p), s = smallSize(img, W, H);
+          pr.style.width = (s.w + (W - s.w) * e) + 'px';
+          pr.style.height = (s.h + (H - s.h) * e) + 'px';
+          pr.style.boxShadow = '0 30px 80px rgba(0,0,0,' + (0.5 * (1 - e)) + ')';
+          crop(img, mobile);
+          var late = String(Math.max(0, (e - 0.75) / 0.25));
+          var count = tr.querySelector('.count');
+          if (count) count.style.opacity = String(Math.max(0, 1 - e * 2.2));
+          // The quote only fades, so screen readers always have it; the credit
+          // link is hidden until it shows, so focus never lands on nothing.
+          var quote = tr.querySelector('.quote'), credit = tr.querySelector('.credit');
+          if (quote) quote.style.opacity = late;
+          if (credit) {
+            credit.style.opacity = late;
+            credit.style.visibility = late === '0' ? 'hidden' : 'visible';
           }
         });
       }
 
-      if (
-        'serviceWorker' in navigator &&
-        (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')
-      ) {
+      var ticking = false;
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(function () { frame(); ticking = false; }); }
+      }, { passive: true });
+      window.addEventListener('resize', frame);
+      if (reduce && reduce.addEventListener) reduce.addEventListener('change', frame);
+      Array.prototype.forEach.call(document.querySelectorAll('.print img'), function (i) {
+        if (i.complete) frame(); else i.addEventListener('load', frame);
+      });
+      frame();
+
+      if ('serviceWorker' in navigator &&
+          (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
         navigator.serviceWorker.register('./sw.js').catch(function () {});
       }
     })();
