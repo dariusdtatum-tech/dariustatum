@@ -1,0 +1,202 @@
+/* dariustatum.com · Prints (D388, D389)
+   Landscape photographs shot on 35mm film, shown as small prints that grow
+   to full screen as you scroll. No colour toggle: the page is a darkroom. */
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("./assets/fonts/cormorant-garamond-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("./assets/fonts/cormorant-garamond-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("./assets/fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("./assets/fonts/geist-latin-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ink: #0f0e0d;
+  --paper: #f6f1e7;
+  --paper-soft: rgba(246, 241, 231, 0.78);
+  --rule: rgba(246, 241, 231, 0.16);
+  --serif: "Cormorant Garamond", "Iowan Old Style", Palatino, Georgia, serif;
+  --sans: "Geist", -apple-system, system-ui, sans-serif;
+  --pad: clamp(20px, 3.2vw, 40px);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--ink); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.skip {
+  position: absolute; left: var(--pad); top: -100px; z-index: 20;
+  padding: 10px 14px; background: var(--paper); color: var(--ink);
+  font-size: 14px; text-decoration: none;
+}
+.skip:focus { top: 12px; }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---------- running head ---------- */
+.head {
+  position: fixed; inset: 0 0 auto 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 16px;
+  padding: calc(var(--pad) - 8px) var(--pad);
+  padding-top: max(calc(var(--pad) - 8px), env(safe-area-inset-top));
+  background: linear-gradient(to bottom, rgba(15, 14, 13, 0.62), rgba(15, 14, 13, 0));
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45);
+}
+.head.on-sheet { background: var(--ink); border-bottom: 1px solid var(--rule); }
+.mark { display: flex; align-items: baseline; gap: 18px; min-width: 0; }
+.name {
+  margin: 0;
+  font-family: var(--serif); font-weight: 600;
+  font-size: 24px; line-height: 1; letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.name a { text-decoration: none; }
+.caps {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+  text-decoration: none; white-space: nowrap;
+  display: inline-flex; align-items: center; min-height: 44px;
+}
+.mark .caps { border-bottom: 1px solid currentColor; min-height: 0; padding: 14px 0 2px; }
+.nav { display: flex; gap: 22px; }
+
+/* ---------- prints ---------- */
+.prints { margin: 0; padding: 0; list-style: none; }
+
+/* No JS, or Reduce Motion: every photograph is simply a full-screen still. */
+.track { position: relative; }
+.frame { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
+.print { position: absolute; inset: 0; overflow: hidden; }
+.print img { width: 100%; height: 100%; object-fit: cover; }
+.count, .credit {
+  position: absolute; z-index: 2;
+  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--paper-soft);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
+}
+.count { right: var(--pad); top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; display: none; }
+.credit { right: var(--pad); bottom: calc(var(--pad) + env(safe-area-inset-bottom)); letter-spacing: 0.08em; text-transform: none; font-size: 12px; }
+.credit a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+.quote {
+  position: absolute; z-index: 2;
+  left: var(--pad); right: var(--pad);
+  bottom: calc(var(--pad) + 44px + env(safe-area-inset-bottom));
+  max-width: 760px; margin: 0;
+  text-shadow: 0 2px 28px rgba(0, 0, 0, 0.5);
+}
+.quote blockquote { margin: 0; }
+.quote p {
+  margin: 0;
+  font-family: var(--serif); font-weight: 400; font-style: italic;
+  font-size: clamp(36px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -0.005em;
+}
+.quote figcaption { margin-top: 18px; font-size: 13px; letter-spacing: 0.06em; color: var(--paper-soft); }
+
+/* With JS and motion allowed: each print sits small and grows as you scroll. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .track { height: 250vh; }
+  .js .frame { position: sticky; top: 0; }
+  .js .print {
+    inset: auto; left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  }
+  .js .count { display: block; }
+  .js .credit, .js .quote { opacity: 0; }
+}
+
+/* ---------- reading pages ---------- */
+.sheet {
+  max-width: 1120px; margin: 0 auto;
+  padding: clamp(80px, 12vw, 160px) var(--pad) 0;
+}
+.section { padding-bottom: clamp(72px, 10vw, 128px); scroll-margin-top: 96px; }
+.section-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 14px; margin-bottom: 8px;
+}
+.section-head h2 {
+  margin: 0; font-family: var(--serif); font-weight: 600;
+  font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1;
+}
+.meta { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--paper-soft); }
+
+.work { margin: 0; padding: 0; list-style: none; }
+.work li {
+  display: grid; grid-template-columns: 64px 1fr; gap: 8px 24px;
+  padding: 30px 0; border-bottom: 1px solid var(--rule);
+}
+.num { font-family: var(--serif); font-size: 22px; color: var(--paper-soft); padding-top: 4px; }
+.work-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+.work h3 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; }
+.work p { margin: 10px 0 0; max-width: 62ch; color: var(--paper-soft); }
+.links { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 8px; }
+.links a { font-size: 14px; min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.planned h3 { color: var(--paper-soft); }
+
+.about p {
+  margin: 26px 0 0; max-width: 34ch;
+  font-family: var(--serif); font-size: clamp(24px, 2.6vw, 32px); line-height: 1.35;
+}
+.about p + p { font-family: var(--sans); font-size: 16px; line-height: 1.6; max-width: 62ch; color: var(--paper-soft); }
+
+.foot {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px;
+  border-top: 1px solid var(--rule);
+  padding: 18px 0 calc(28px + env(safe-area-inset-bottom));
+  font-size: 13px; color: var(--paper-soft);
+}
+.foot nav { display: flex; gap: 24px; }
+.foot a { min-height: 44px; display: inline-flex; align-items: center; color: var(--paper); text-underline-offset: 4px; }
+.credits { flex-basis: 100%; margin: 0; font-size: 12px; }
+
+@media (max-width: 600px) {
+  .mark { gap: 12px; }
+  .name { font-size: 21px; }
+  .caps { letter-spacing: 0.12em; font-size: 10px; }
+  .nav { gap: 14px; }
+  .work li { grid-template-columns: 40px 1fr; gap: 6px 14px; }
+}
+@media (max-width: 380px) {
+  .nav { display: none; }
+}

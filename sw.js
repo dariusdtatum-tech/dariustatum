@@ -1,20 +1,22 @@
 /* ============================================================================
    DARIUS TATUM — ZERO-DEPENDENCY OFFLINE SERVICE WORKER
    100% On-Device Cache-First Architecture · Zero Analytics or Tracking Beacons
-   Bumped to v75 for AI Studio polish titles (evicts v74 cache)
+   Bumped to v76 for the Prints home page (evicts v75 cache)
    ============================================================================ */
-const CACHE_NAME = 'dariustatum-v75';
+const CACHE_NAME = 'dariustatum-v76';
 const CORE_ASSETS = [
   './',
   './index.html',
   './privacy.html',
   './style.css',
+  './prints.css',
   './favicon.svg',
   './manifest.webmanifest',
   './icons/icon-192.svg',
   './icons/icon-512.svg',
   './assets/fonts/geist-latin-wght.woff2',
-  './assets/fonts/geist-mono-latin-400.woff2'
+  './assets/fonts/geist-mono-latin-400.woff2',
+  './assets/fonts/cormorant-garamond-latin-600-normal.woff2'
 ];
 
 self.addEventListener('install', (event) => {
