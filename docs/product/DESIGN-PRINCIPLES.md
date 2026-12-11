@@ -12,11 +12,20 @@ disagree with this section, this section wins.
 
 ## Live direction: Prints
 
-- Five landscape photographs shot on 35mm film, never film effects added by
-  us. Each starts as a small print and grows to full screen as you scroll.
-  All five are free under the Unsplash License and credited on the page:
-  Mick Haupt, Simon Peel, Mariia Forest, Anna Didenko, Mariya Oliynyk. A
-  new photo needs the same: shot on film, free to use, credited.
+- Five modern photographs of America (D393 to D395): the Grand Tetons,
+  SpaceX Starbase, a Starship launch, a barge on the Mississippi at Baton
+  Rouge, and a wind farm over harvested wheat. Together they show grit and
+  perseverance across land, space, industry and farming. Each starts as a
+  small print and grows to full screen as you scroll. All five are free
+  under the Unsplash License and credited on the page: Brady Stoeltzing,
+  Jay Wedgeworth, Forest Katsch, Vladimir Oprisko, Laura Ockel.
+- They must look cinematic, like documentary 35mm film (D396). Free photos
+  of modern subjects are digital, so all five share one film grade baked
+  into the files (D397): a soft S-curve, lifted blacks, muted warm colour,
+  fine midtone grain, faint halation on the brightest edges, a light
+  vignette. Colour and texture only: nothing drawn in, no AI pixels. A new
+  photo gets the same grade. If a Tesla is ever used, it is the Model Y
+  Juniper (D396).
 - His name sits top left with Urge Walk beside it. The page is dark
   (`#0f0e0d`) with paper-white type (`#f6f1e7`). No colour toggle.
 - Type: self-hosted Cormorant Garamond (name, headings, the quote) and
@@ -24,12 +33,13 @@ disagree with this section, this section wins.
 - Each photo carries its own quote on the perseverance of man (D391):
   1 Isaiah 40:31 KJV (D390), 2 Tennyson, Ulysses, 3 Hebrews 12:1 KJV,
   4 Faulkner, Nobel speech 1950, 5 Marcus Aurelius, Meditations 4.49.
-- Each quote is set into its photo, differently every time (D392): rippling
-  on the loch, thinning into the fog, behind the far ridge, painted on the
-  road, and behind the Dolomite peaks. "Behind" uses the same photo again
-  as a front layer, clipped to a skyline traced from the picture: no new
-  image files and no AI pixels. The words stay real text, scale with the
-  print, and are pinned to the picture at every size. Never use "calm, steady" or
+- Each quote is set into its photo, differently every time (D392): in the
+  dark meadow under the Tetons, lying flat on the Gulf beside Starbase,
+  climbing the sky in steps beside the rocket, in dark capitals in the
+  river haze under the bridge, and small and wide in the pale sky above
+  the turbines. Nothing in the picture covers the words (D393). The words
+  stay real text, scale with the print, and are pinned to the picture at
+  every size. Never use "calm, steady" or
   "Calm, steady instruments for everyday life" anywhere on the site.
 - Without JavaScript, or with Reduce Motion on, every photo is a plain
   full-screen still: nothing grows. The quote fades in but stays readable
