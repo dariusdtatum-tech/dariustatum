@@ -23,7 +23,13 @@ disagree with this section, this section wins.
   Geist (everything else). No outside font or image requests.
 - Each photo carries its own quote on the perseverance of man (D391):
   1 Isaiah 40:31 KJV (D390), 2 Tennyson, Ulysses, 3 Hebrews 12:1 KJV,
-  4 Faulkner, Nobel speech 1950, 5 Marcus Aurelius, Meditations 4.49. Never use "calm, steady" or
+  4 Faulkner, Nobel speech 1950, 5 Marcus Aurelius, Meditations 4.49.
+- Each quote is set into its photo, differently every time (D392): rippling
+  on the loch, thinning into the fog, behind the far ridge, painted on the
+  road, and behind the Dolomite peaks. "Behind" uses the same photo again
+  as a front layer, clipped to a skyline traced from the picture: no new
+  image files and no AI pixels. The words stay real text, scale with the
+  print, and are pinned to the picture at every size. Never use "calm, steady" or
   "Calm, steady instruments for everyday life" anywhere on the site.
 - Without JavaScript, or with Reduce Motion on, every photo is a plain
   full-screen still: nothing grows. The quote fades in but stays readable
