@@ -104,10 +104,30 @@ a:focus-visible, button:focus-visible {
 /* No JS, or Reduce Motion: every photograph is simply a full-screen still. */
 .track { position: relative; }
 .frame { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
-.print { position: absolute; inset: 0; overflow: hidden; }
-.print img { width: 100%; height: 100%; object-fit: cover; }
+.print {
+  position: absolute; inset: 0; overflow: hidden;
+  container-type: size;
+  --cx: var(--px, .5); --cy: var(--py, .5);
+}
+@media (max-width: 600px) { .print { --cx: var(--mpx, .5); --cy: var(--mpy, .5); } }
+
+/* The scene is the whole photograph at "cover" size, so the words and the
+   front layer stay pinned to the same spot in the picture at every size,
+   while the print grows. Units: cqw/cqh are the print's. */
+.scene {
+  --sw: max(100cqw, calc(100cqh * var(--ar)));
+  --sh: max(100cqh, calc(100cqw / var(--ar)));
+  --vl: calc((var(--sw) - 100cqw) * var(--cx));
+  position: absolute;
+  width: var(--sw); height: var(--sh);
+  left: calc((100cqw - var(--sw)) * var(--cx));
+  top: calc((100cqh - var(--sh)) * var(--cy));
+}
+.scene > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.front { z-index: 2; pointer-events: none; }
+
 .count, .credit {
-  position: absolute; z-index: 2;
+  position: absolute; z-index: 3;
   font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
   color: var(--paper-soft);
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
@@ -116,21 +136,62 @@ a:focus-visible, button:focus-visible {
 .credit { right: var(--pad); bottom: calc(var(--pad) + env(safe-area-inset-bottom)); letter-spacing: 0.08em; text-transform: none; font-size: 12px; }
 .credit a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
-.quote {
-  position: absolute; z-index: 2;
-  left: var(--pad); right: var(--pad);
-  bottom: calc(var(--pad) + 44px + env(safe-area-inset-bottom));
-  max-width: 1000px; margin: 0;
-  text-shadow: 0 2px 28px rgba(0, 0, 0, 0.5);
+/* ---------- the words, set into each photograph ---------- */
+.words {
+  position: absolute; z-index: 1; margin: 0;
+  left: calc(var(--vl) + var(--wx) * 100cqw);
+  width: calc(var(--ww) * 100cqw);
+  font-family: var(--serif);
 }
-.quote blockquote { margin: 0; }
-.quote p span { display: block; text-wrap: balance; }
-.quote p {
-  margin: 0;
-  font-family: var(--serif); font-weight: 400; font-style: italic;
-  font-size: clamp(36px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -0.005em;
+.words blockquote { margin: 0; }
+.words p { margin: 0; font-style: italic; font-weight: 400; }
+.words p span { display: block; text-wrap: balance; }
+.words figcaption { font-family: var(--sans); letter-spacing: 0.08em; }
+
+/* 1 · Castle: the words lie on the loch and ripple with the water. */
+.w-castle { --wx: .06; --ww: .7; top: 62%; color: var(--paper); }
+.w-castle blockquote { filter: url(#ripple); }
+.w-castle p { font-size: min(5.2cqw, 8cqh); line-height: 1.05; text-shadow: 0 1px 18px rgba(15, 14, 13, .35); }
+.w-castle figcaption { margin-top: 1.4cqh; font-size: max(11px, 1cqw); opacity: .85; }
+
+/* 2 · Fog: the words sit inside the mist and thin out into it. */
+.w-fog { --wx: .1; --ww: .8; top: 22%; color: #2b2a27; text-align: center; mix-blend-mode: multiply; }
+.w-fog p { font-size: min(6.4cqw, 10cqh); line-height: 1.02; letter-spacing: .01em; }
+.w-fog p span:last-child { opacity: .55; filter: blur(.06cqw); }
+.w-fog figcaption { margin-top: 2cqh; font-size: max(11px, .95cqw); opacity: .7; }
+
+/* 3 · Ridges: the words hang in the haze, just behind the far ridge. */
+.w-ridges { --wx: .08; --ww: .84; top: 25%; color: #33403a; mix-blend-mode: multiply; }
+.w-ridges p { font-size: min(5.4cqw, 8.6cqh); line-height: 1.04; }
+.w-ridges figcaption { margin-top: 1.6cqh; font-size: max(11px, .95cqw); opacity: .75; }
+
+/* 4 · Road: the words are painted on the road like lane markings. */
+.w-road {
+  --wx: .3; --ww: .5; top: auto; bottom: 5.5%;
+  color: rgba(246, 241, 231, .9);
+  transform: perspective(60cqw) rotateX(62deg) rotateZ(-6deg);
+  transform-origin: 50% 100%;
 }
-.quote figcaption { margin-top: 18px; font-size: 13px; letter-spacing: 0.06em; color: var(--paper-soft); }
+.w-road p { font-family: var(--sans); font-style: normal; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; font-size: min(2.7cqw, 5cqh); line-height: 1.1; }
+.w-road figcaption { margin-top: 1.2cqh; font-size: max(11px, 1cqw); opacity: .8; }
+
+/* 5 · Dolomites: the words sit in the sky, the peaks standing in front. */
+.w-dolo { --wx: .07; --ww: .84; top: 20.2%; color: var(--paper); }
+.w-dolo p { font-size: min(3.5cqw, 6cqh); line-height: 1.05; text-shadow: 0 1px 14px rgba(30, 60, 80, .35); }
+.w-dolo figcaption { margin-top: 1cqh; font-size: max(11px, .95cqw); opacity: .85; }
+
+@media (max-width: 600px) {
+  .w-castle { --wx: .07; --ww: .86; top: 60%; }
+  .w-castle p { font-size: 8.4cqw; }
+  .w-fog { --wx: .06; --ww: .88; top: 20%; }
+  .w-fog p { font-size: 10cqw; }
+  .w-ridges { --wx: .07; --ww: .86; top: 26.5%; }
+  .w-ridges p { font-size: 9cqw; }
+  .w-road { --wx: .05; --ww: .82; top: auto; bottom: 9.5%; transform: perspective(80cqw) rotateX(58deg) rotateZ(-5deg); }
+  .w-road p { font-size: 5.4cqw; }
+  .w-dolo { --wx: .07; --ww: .86; top: 12%; }
+  .w-dolo p { font-size: min(6.2cqw, 3.4cqh); }
+}
 
 /* With JS and motion allowed: each print sits small and grows as you scroll. */
 @media (prefers-reduced-motion: no-preference) {
@@ -142,7 +203,7 @@ a:focus-visible, button:focus-visible {
     box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
   }
   .js .count { display: block; }
-  .js .credit, .js .quote { opacity: 0; }
+  .js .credit { opacity: 0; }
 }
 
 /* ---------- reading pages ---------- */
