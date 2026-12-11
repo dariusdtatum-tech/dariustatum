@@ -1,7 +1,7 @@
 # Darius Tatum — Studio Site
 
-The studio site of Darius Tatum, a one-person studio making calm, steady
-software instruments for everyday life. This repo is the site. It is a
+The studio site of Darius Tatum, an independent software studio of one,
+maker of Urge Walk. This repo is the site. It is a
 plain static GitHub Pages site with no build step. Pushing to `main`
 redeploys https://dariustatum.com/.
 

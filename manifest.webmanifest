@@ -1,13 +1,13 @@
 {
-  "name": "Darius Tatum — Calm, Steady Software",
+  "name": "Darius Tatum",
   "short_name": "Darius Tatum",
-  "description": "An independent software studio of one making calm, steady instruments for everyday life.",
+  "description": "An independent software studio of one. Maker of Urge Walk.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "browser",
   "orientation": "any",
-  "background_color": "#f4efe4",
-  "theme_color": "#f4efe4",
+  "background_color": "#0f0e0d",
+  "theme_color": "#0f0e0d",
   "icons": [
     {
       "src": "./icons/icon-192.svg",
