@@ -1,15 +1,22 @@
 /* ============================================================================
    DARIUS TATUM — ZERO-DEPENDENCY OFFLINE SERVICE WORKER
    100% On-Device Cache-First Architecture · Zero Analytics or Tracking Beacons
-   Bumped to v77 for a quote on every print (evicts v76 cache)
+   Elsewhere, including the eight opening prints
    ============================================================================ */
-const CACHE_NAME = 'dariustatum-v78';
+const CACHE_NAME = 'dariustatum-v79';
 const CORE_ASSETS = [
   './',
   './index.html',
   './privacy.html',
   './style.css',
-  './prints.css',
+  './photos/34ce0bcea6e049c09189c347.jpg-preview.jpg',
+  './photos/92ed65c0554add6a11b8e5d1.jpg-preview.jpg',
+  './photos/fdb75ee83e7c7ecaf0830b15.jpg-preview.jpg',
+  './photos/936adc19708e52aec00efbcd.jpg-preview.jpg',
+  './photos/fb73f495daff760f40a5a4e7.jpg-preview.jpg',
+  './photos/b241de7ab5595b43beafc1ff.jpg-preview.jpg',
+  './photos/11af72692bcd24523f58b2a5.jpg-preview.jpg',
+  './photos/c86a0800d89ddd74c1988423.jpg-preview.jpg',
   './favicon.svg',
   './manifest.webmanifest',
   './icons/icon-192.svg',
@@ -23,7 +30,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       return Promise.allSettled(
-        CORE_ASSETS.map((url) => cache.add(url).catch(() => null))
+        CORE_ASSETS.map((url) => cache.add(new Request(url, { cache: 'reload' })).catch(() => null))
       );
     }).then(() => self.skipWaiting())
   );
@@ -33,7 +40,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) => {
       return Promise.all(
-        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+        keys.filter((k) => k.startsWith('dariustatum-') && k !== CACHE_NAME).map((k) => caches.delete(k))
       );
     }).then(() => self.clients.claim())
   );
