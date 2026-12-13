@@ -3,20 +3,20 @@
    100% On-Device Cache-First Architecture · Zero Analytics or Tracking Beacons
    Elsewhere, including the eight opening prints
    ============================================================================ */
-const CACHE_NAME = 'dariustatum-v80';
+const CACHE_NAME = 'dariustatum-v81';
 const CORE_ASSETS = [
   './',
   './index.html',
   './privacy.html',
   './style.css',
-  './photos/34ce0bcea6e049c09189c347.jpg-preview.jpg',
-  './photos/92ed65c0554add6a11b8e5d1.jpg-preview.jpg',
-  './photos/fdb75ee83e7c7ecaf0830b15.jpg-preview.jpg',
-  './photos/936adc19708e52aec00efbcd.jpg-preview.jpg',
-  './photos/fb73f495daff760f40a5a4e7.jpg-preview.jpg',
-  './photos/b241de7ab5595b43beafc1ff.jpg-preview.jpg',
+  './prints/iphone-preview.jpg',
+  './photos/4255e8d35fa539cfaa8e88a8.jpg-preview.jpg',
+  './photos/98b12df4be179e96d751bc0f.jpg-preview.jpg',
   './photos/11af72692bcd24523f58b2a5.jpg-preview.jpg',
-  './photos/c86a0800d89ddd74c1988423.jpg-preview.jpg',
+  './prints/rescue-preview.jpg',
+  './photos/223edb3c4aa441af127e4820.jpg-preview.jpg',
+  './photos/a5aaf97d5b2a461f2470d8c3.jpg-preview.jpg',
+  './photos/635eff91c56f2a6c93bc7d84.jpg-preview.jpg',
   './favicon.ico?v=3',
   './icons/favicon-16.png',
   './icons/favicon-32.png',
