@@ -1,7 +1,7 @@
 {
-  "name": "Darius Tatum",
-  "short_name": "Darius Tatum",
-  "description": "An independent software studio of one. Maker of Urge Walk.",
+  "name": "Darius D. Tatum",
+  "short_name": "Darius D. Tatum",
+  "description": "A collection of 35mm photographs curated by Darius D. Tatum.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "browser",
