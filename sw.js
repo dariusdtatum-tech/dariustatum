@@ -3,7 +3,7 @@
    100% On-Device Cache-First Architecture · Zero Analytics or Tracking Beacons
    Elsewhere, including the eight opening prints
    ============================================================================ */
-const CACHE_NAME = 'dariustatum-v79';
+const CACHE_NAME = 'dariustatum-v80';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -17,6 +17,20 @@ const CORE_ASSETS = [
   './photos/b241de7ab5595b43beafc1ff.jpg-preview.jpg',
   './photos/11af72692bcd24523f58b2a5.jpg-preview.jpg',
   './photos/c86a0800d89ddd74c1988423.jpg-preview.jpg',
+  './favicon.ico?v=3',
+  './icons/favicon-16.png',
+  './icons/favicon-32.png',
+  './icons/favicon-48.png',
+  './favicon.svg?v=3',
+  './apple-touch-icon.png?v=3',
+  './icons/pinned.svg',
+  './manifest.webmanifest?v=3',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-192-maskable.png',
+  './icons/icon-512-maskable.png',
+  './favicon.ico',
+  './apple-touch-icon.png',
   './favicon.svg',
   './manifest.webmanifest',
   './icons/icon-192.svg',
