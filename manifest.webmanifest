@@ -1,7 +1,7 @@
 {
   "name": "Darius D. Tatum",
   "short_name": "Darius D. Tatum",
-  "description": "A collection of 35mm photographs curated by Darius D. Tatum.",
+  "description": "Photographs from New York, across America and beyond, curated by Darius D. Tatum.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "browser",
