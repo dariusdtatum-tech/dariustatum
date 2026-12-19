@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saltpost — Live Postcard Countdown</title>
+  <meta name="description" content="A live printed postcard countdown shared from Saltpost for iPhone.">
+  <meta name="robots" content="noindex">
+  <style>
+    :root {
+      --bg: #f3efe7;
+      --paper: #faf7f2;
+      --manila: #f3ead6;
+      --ink: #1e2a3a;
+      --muted: #566375;
+      --clay: #a84932;
+      --rule: #d9d0c1;
+      --stamp-plate: #2f6690;
+      --btn-bg: #1e2a3a;
+      --btn-fg: #faf7f2;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #16191f;
+        --paper: #21252d;
+        --manila: #262930;
+        --ink: #f5f2eb;
+        --muted: #b0b6c2;
+        --clay: #df7d61;
+        --rule: #343a46;
+        --stamp-plate: #356d96;
+        --btn-bg: #f5f2eb;
+        --btn-fg: #16191f;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      width: 100%;
+      max-width: 400px;
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 14px 36px rgba(15, 22, 34, 0.10);
+      position: relative;
+    }
+    .card.ticket {
+      background: var(--manila);
+    }
+    .eyebrow-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--rule);
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--clay);
+    }
+    .stamp {
+      width: 66px;
+      height: 78px;
+      background: var(--paper);
+      border: 1px dashed var(--rule);
+      padding: 5px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: stretch;
+      justify-content: stretch;
+    }
+    .stamp-plate {
+      flex: 1;
+      background: var(--stamp-plate);
+      color: #faf7f2;
+      border: 1px solid rgba(250, 247, 242, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px;
+      text-align: center;
+    }
+    .stamp-header {
+      font-size: 7px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.92;
+    }
+    .stamp-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+    .body-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .count {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 56px;
+      line-height: 1;
+      font-weight: 600;
+      margin: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .count.span {
+      font-size: 38px;
+      color: var(--clay);
+    }
+    .unit {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .rule {
+      height: 1px;
+      background: var(--rule);
+      margin: 18px 0 14px;
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 28px;
+      line-height: 1.18;
+      font-weight: 600;
+      margin: 0 0 6px;
+      overflow-wrap: anywhere;
+    }
+    .meta {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+    }
+    .note {
+      margin: 8px 0 0;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--ink);
+      text-underline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article class="card" id="card">
+      <div class="eyebrow-row">
+        <span class="eyebrow" id="eyebrow">POSTCARD</span>
+        <span class="eyebrow" id="place"></span>
+      </div>
+      <div class="body-row">
+        <div>
+          <p class="count" id="count">—</p>
+          <p class="unit" id="unit">days to go</p>
+        </div>
+        <div class="stamp" aria-hidden="true">
+          <div class="stamp-plate" id="stampPlate">
+            <span class="stamp-header" id="stampHeader">POST</span>
+            <span class="stamp-icon" id="stampGlyph">✦</span>
+          </div>
+        </div>
+      </div>
+      <div class="rule"></div>
+      <h1 id="title">Upcoming big day</h1>
+      <p class="meta" id="dateText">Shared via Saltpost</p>
+    </article>
+
+    <div class="actions">
+      <a class="btn" id="openAppBtn" href="saltpost://cards">Add to my Saltpost</a>
+      <p class="note">Live ticking postcard · Zero ads · Zero tracking</p>
+    </div>
+
+    <footer>
+      Saltpost for iPhone · <a href="/saltpost/privacy/">Privacy Policy</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const rawTitle = (params.get("t") || "Upcoming big day").trim().slice(0, 60);
+      const rawDate = (params.get("d") || "").trim();
+      const rawEnd = (params.get("e") || "").trim();
+      const style = (params.get("s") || "postcard").trim();
+      const motif = (params.get("m") || "sun").trim();
+      const place = (params.get("p") || "").trim().slice(0, 28);
+
+      const styleEyebrow = {
+        postcard: "POSTCARD",
+        boardingPass: "BOARDING PASS",
+        roadTrip: "ROUTE PASS",
+        ferry: "FERRY PASSAGE",
+        eventTicket: "ADMIT ONE"
+      };
+      const motifMeta = {
+        plane: { header: "AIR MAIL", color: "#2f6690", glyph: "✈" },
+        cake: { header: "CELEBRATE", color: "#c67b28", glyph: "★" },
+        heart: { header: "WITH LOVE", color: "#b8534e", glyph: "♥" },
+        baby: { header: "WELCOME", color: "#5789a8", glyph: "✦" },
+        car: { header: "ROUTE", color: "#46735b", glyph: "➤" },
+        cruise: { header: "VOYAGE", color: "#2c6e7f", glyph: "⚓" },
+        wave: { header: "COAST", color: "#32778b", glyph: "≈" },
+        ticket: { header: "ADMIT ONE", color: "#5b4b80", glyph: "★" },
+        graduation: { header: "HONORS", color: "#334e73", glyph: "✦" },
+        holiday: { header: "SEASON", color: "#2e614a", glyph: "✦" },
+        gift: { header: "CHEERS", color: "#9f3e4e", glyph: "★" },
+        sun: { header: "SUNSHINE", color: "#c7832a", glyph: "☀" },
+        mountain: { header: "SUMMIT", color: "#44635c", glyph: "▲" },
+        citySkyline: { header: "CITY POST", color: "#3e5678", glyph: "◆" },
+        house: { header: "HOME", color: "#a65e42", glyph: "⌂" }
+      };
+
+      const cardEl = document.getElementById("card");
+      if (style === "ferry" || style === "boardingPass" || style === "roadTrip" || style === "eventTicket") {
+        cardEl.classList.add("ticket");
+      }
+      document.getElementById("eyebrow").textContent = styleEyebrow[style] || "POSTCARD";
+      document.getElementById("place").textContent = place.toUpperCase();
+      document.getElementById("title").textContent = rawTitle;
+      document.title = rawTitle + " — Saltpost";
+
+      const m = motifMeta[motif] || motifMeta.sun;
+      document.getElementById("stampHeader").textContent = m.header;
+      document.getElementById("stampGlyph").textContent = m.glyph;
+      document.getElementById("stampPlate").style.background = m.color;
+
+      function parseISO(str) {
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str);
+        if (!match) return null;
+        return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+      }
+
+      const start = parseISO(rawDate);
+      const end = parseISO(rawEnd);
+      const countEl = document.getElementById("count");
+      const unitEl = document.getElementById("unit");
+      const dateEl = document.getElementById("dateText");
+
+      if (start) {
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const msPerDay = 86400000;
+        const diffStart = Math.round((start - today) / msPerDay);
+        const diffEnd = end ? Math.round((end - today) / msPerDay) : null;
+
+        const fmt = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", year: "numeric" });
+        dateEl.textContent = end && end >= start
+          ? fmt.format(start) + " – " + fmt.format(end)
+          : fmt.format(start);
+
+        if (diffEnd !== null && end >= start && diffStart <= 0 && diffEnd >= 0) {
+          const total = Math.round((end - start) / msPerDay) + 1;
+          const current = Math.min(total, Math.max(1, -diffStart + 1));
+          countEl.textContent = "Day " + current + " of " + total;
+          countEl.classList.add("span");
+          unitEl.textContent = diffEnd === 0 ? "final day" : diffEnd + (diffEnd === 1 ? " day left" : " days left");
+        } else if (diffStart > 0) {
+          countEl.textContent = String(diffStart);
+          unitEl.textContent = diffStart === 1 ? "day to go" : "days to go";
+        } else if (diffStart === 0) {
+          countEl.textContent = "Today";
+          unitEl.textContent = "it's arrival day";
+        } else {
+          countEl.textContent = "Arrived";
+          unitEl.textContent = "stamped keepsake";
+        }
+
+        const importParams = new URLSearchParams();
+        importParams.set("t", rawTitle);
+        importParams.set("d", rawDate);
+        if (rawEnd) importParams.set("e", rawEnd);
+        importParams.set("s", style);
+        importParams.set("m", motif);
+        if (place) importParams.set("p", place);
+        document.getElementById("openAppBtn").setAttribute("href", "saltpost://import?" + importParams.toString());
+      }
+    })();
+  </script>
+</body>
+</html>
