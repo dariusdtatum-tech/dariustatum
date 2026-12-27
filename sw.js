@@ -3,7 +3,7 @@
    100% On-Device Cache-First Architecture · Zero Analytics or Tracking Beacons
    The Crossing homepage, and the photographs with their eight opening prints
    ============================================================================ */
-const CACHE_NAME = 'dariustatum-v82';
+const CACHE_NAME = 'dariustatum-v83';
 const CORE_ASSETS = [
   './',
   './index.html',
