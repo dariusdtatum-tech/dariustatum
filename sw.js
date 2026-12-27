@@ -3,7 +3,7 @@
    100% On-Device Cache-First Architecture · Zero Analytics or Tracking Beacons
    Elsewhere, including the eight opening prints
    ============================================================================ */
-const CACHE_NAME = 'dariustatum-v81';
+const CACHE_NAME = 'dariustatum-v82';
 const CORE_ASSETS = [
   './',
   './index.html',

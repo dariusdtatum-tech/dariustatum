@@ -260,6 +260,26 @@ body {
   box-shadow: 0 8px 20px rgba(24, 38, 64, 0.14);
 }
 
+a.sp-store-badge {
+  text-decoration: none;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+a.sp-store-badge:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(24, 38, 64, 0.18);
+}
+
+a.sp-store-badge:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.sp-store-badge { transition: none; }
+  a.sp-store-badge:hover { transform: none; }
+}
+
 .sp-store-badge svg {
   width: 22px;
   height: 26px;
