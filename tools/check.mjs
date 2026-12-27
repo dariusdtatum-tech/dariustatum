@@ -11,7 +11,7 @@
  */
 import { spawn, execFileSync } from 'node:child_process';
 import { createServer } from 'node:net';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { setTimeout as sleep } from 'node:timers/promises';
@@ -55,7 +55,8 @@ function isBinary(buf) {
 function repoHtmlPages() {
   return readdirSync(ROOT)
     .filter((name) => name.endsWith('.html') && statSync(join(ROOT, name)).isFile())
-    .sort();
+    .sort()
+    .concat(existsSync(join(ROOT, 'photographs/index.html')) ? ['photographs/index.html'] : []);
 }
 
 function freePort() {

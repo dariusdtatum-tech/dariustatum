@@ -1,6 +1,27 @@
 # Design principles: dariustatum.com
 
-**Current, Dec 11, 2026: Prints is the live site** (D388, D389 in the
+**Current, Dec 26, 2026: The Crossing is the homepage.** Darius asked for a
+page "with the focus being on finished work and work being done", with "some
+creativity and artistry", "it doesnt have to be extravagant". Of three drawn
+directions he picked The Crossing ("This one"). The photographs moved whole to
+`/photographs/`. The earlier homepage is tagged `design-prints-2026-12`.
+Where older notes disagree with this section, this section wins.
+
+- One full-width scene per app, each in that app's own look and its real art.
+  Order: finished first, then closest to done. Files: `index.html`,
+  `crossing.css`, `assets/crossing/`.
+- Every scene says its true state: "Finished. On the App Store", "In review at
+  Apple" or "Being built". Change it the day it changes. No prices, dates or
+  user counts. A game gets a button when it has a page.
+- The opening is his signature on deep sea green beside Malta's cliffs
+  (Anna Holodna, Unsplash License, credited in the footer). Urge Walk's own
+  place photographs are licensed for Urge Walk only: they appear here inside
+  its screenshots, never alone.
+- Movement is tied to the reader's scrolling, transform only, and never hides
+  content. Reduce Motion, older browsers and no JavaScript get the still page.
+- Old links such as `/#set-3` forward to `/photographs/`.
+
+**Dec 11 to Dec 26, 2026: Prints was the live homepage** (D388, D389 in the
 Urge Walk DECISIONS). Darius asked for "a cinematic photo still kind of,
 minimalist vibe, with sophisticated typography over the photos", picked
 "Prints grow", and dropped the calm, steady wording: "I don't want the calm,
@@ -10,7 +31,7 @@ Paperback Colophon (Nov 29 to Dec 11) is archived at
 `archive/long-exposure-2026-11/`. Older notes below are history; where they
 disagree with this section, this section wins.
 
-## Live direction: Prints
+## Earlier direction: Prints
 
 - Five modern photographs of America (D393 to D395): the Grand Tetons,
   SpaceX Starbase, a Starship launch, a barge on the Mississippi at Baton

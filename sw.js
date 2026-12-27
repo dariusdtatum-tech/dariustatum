@@ -1,12 +1,20 @@
 /* ============================================================================
    DARIUS TATUM — ZERO-DEPENDENCY OFFLINE SERVICE WORKER
    100% On-Device Cache-First Architecture · Zero Analytics or Tracking Beacons
-   Elsewhere, including the eight opening prints
+   The Crossing homepage, and the photographs with their eight opening prints
    ============================================================================ */
-const CACHE_NAME = 'dariustatum-v81';
+const CACHE_NAME = 'dariustatum-v82';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './crossing.css',
+  './photographs/',
+  './assets/crossing/malta-phone-760.webp',
+  './assets/crossing/urge-walk-home.webp',
+  './assets/crossing/urge-walk-breathe.webp',
+  './assets/crossing/saltpost-card.webp',
+  './assets/crossing/ferry.webp',
+  './assets/crossing/tidejar-island.webp',
   './privacy.html',
   './style.css',
   './prints/iphone-preview.jpg',

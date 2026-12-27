@@ -1,0 +1,120 @@
+/* The Crossing: one scene per app, each in its own look. */
+@font-face{font-family:Geist;src:url(/assets/fonts/geist-latin-wght.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Cormorant;src:url(/assets/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Jakarta;src:url(/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#0d2f3a}
+body{margin:0;font:400 1.0625rem/1.5 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:#0d2f3a;color:#fff}
+h1,h2,p{margin:0}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+footer:focus{outline:0}
+.in{position:relative;max-width:1200px;margin-inline:auto;padding-inline:max(40px,env(safe-area-inset-left)) max(40px,env(safe-area-inset-right))}
+.skip{position:absolute;left:16px;top:-80px;z-index:9;padding:12px 18px;background:#fff;color:#14313a}
+.skip:focus{top:16px}
+
+/* Opening */
+.top{position:relative;min-height:min(720px,92svh);background:#14313a;overflow:hidden}
+.cliffs{position:absolute;right:0;top:0;width:46%;height:100%;object-fit:cover;object-position:50% 78%}
+nav{display:flex;gap:28px;padding-top:max(14px,env(safe-area-inset-top))}
+nav a,.end a,.more{display:inline-flex;align-items:center;min-height:44px}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+h1{width:min(560px,46%);margin-top:clamp(90px,22svh,180px)}
+h1 svg{display:block;width:100%;height:auto;overflow:visible}
+.top p{margin-top:20px;font-size:1.3125rem}
+
+/* Scenes */
+/* clip, not hidden: hidden would make each scene its own scroller and stop the movement below */
+.scene{position:relative;overflow:clip}
+.scene>.in{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;min-height:680px}
+.scene h2{font-size:clamp(3rem,6.4vw,5.25rem);line-height:.98;letter-spacing:-.02em}
+.say>p:not(.state,.go){margin-top:18px;max-width:29ch;font-size:1.25rem;text-wrap:pretty}
+.state{margin-bottom:14px;font-size:1rem;font-weight:560}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;font-weight:600;text-decoration:none;transition:transform .2s}
+.btn:active{transform:scale(.97)}
+
+.uw{background:#efe8da;color:#1d1a16}
+.uw h2,.sp h2,.bc h2,footer h2{font-family:Cormorant,"Iowan Old Style",Georgia,serif;font-weight:600}
+.uw .btn{background:#1d1a16;color:#fff}
+.phones{display:flex;gap:26px;justify-content:center;padding-block:52px}
+.phones img{width:min(245px,47%);border-radius:36px;box-shadow:0 26px 50px #3b2f1a40}
+.phones img+img{margin-top:70px;margin-bottom:-70px}
+.uw>.in{padding-bottom:70px}
+
+/* The stamp's perforated edge */
+.sp{overflow:visible;background:#1b2744;color:#f6efe0}
+.sp::before{content:"";position:absolute;inset:-11px 0 auto;height:22px;background:radial-gradient(circle at 16px 11px,#efe8da 10px,#0000 10.6px) 0 0/32px 22px}
+.sp .btn{background:#f6efe0;color:#1b2744}
+.card{width:480px;margin-inline:auto;border-radius:9.5%/20.5%;transform:rotate(-3deg);box-shadow:0 34px 60px #0007}
+
+/* The water is sampled from the ferry artwork, so its edge disappears */
+.fd{background:linear-gradient(#025463,#016577 62%,#015f73)}
+.fd h2{font-family:Georgia,"Times New Roman",serif;font-weight:700}
+.boat{width:600px;margin-inline:auto}
+
+.bc{background:#e9dcc0;color:#33291c}
+.chart{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scene.bc>.in{display:flex;align-items:flex-end;min-height:720px;padding-block:70px}
+.bc .say{width:min(480px,100%);padding:32px 40px 34px;background:#f3ead5;border:2px solid #33291c}
+.bc h2{font-size:clamp(2.875rem,5vw,3.875rem)}
+.bc .say>p:not(.state){margin-top:12px;font-size:1.1875rem}
+.six{position:absolute;right:max(60px,8%);top:92px;width:330px;aspect-ratio:3/2;border:3px solid #1d2f45;
+  background:linear-gradient(#1d2f4552,#1d2f4552) 33.33% 0/1px 100% no-repeat,linear-gradient(#1d2f4552,#1d2f4552) 66.66% 0/1px 100% no-repeat,linear-gradient(#1d2f4552,#1d2f4552) 0 50%/100% 1px no-repeat}
+.six span{position:absolute;left:calc(16.66% - 26px);top:calc(25% - 26px);width:52px;height:52px;border-radius:50%;background:#fffaf0;font:600 1.7rem/50px Cormorant,Georgia,serif;text-align:center;box-shadow:0 0 0 1px #33291c55}
+
+.tj{background:linear-gradient(#d5ecef,#aee9ef 34%,#8fe0ee);color:#0f4a55}
+.tj h2{font-family:Jakarta,system-ui,sans-serif;font-weight:800}
+.tj .show{align-self:end}
+.island{width:500px;margin-inline:auto;-webkit-mask:linear-gradient(90deg,#0000,#000 16% 84%,#0000),linear-gradient(#0000,#000 12%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 16% 84%,#0000),linear-gradient(#0000,#000 12%);mask-composite:intersect}
+
+/* About */
+footer .in{display:grid;grid-template-columns:1fr 1fr;gap:70px;padding-block:88px 44px}
+footer h2{font-size:2.75rem;line-height:1.05;margin-bottom:18px}
+.bio p{max-width:46ch;margin-top:12px;font-size:1.125rem}
+.end{align-self:end;justify-self:end;text-align:right}
+.end p:first-child{display:flex;gap:28px;justify-content:flex-end}
+.credit{margin-top:8px;font-size:.875rem;color:#c3d3d6}
+.credit a{display:inline;min-height:0}
+
+/* Small movements tied to your own scrolling. Nothing is ever hidden. */
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  @supports ((animation-timeline:view()) and (animation-range:entry)){
+    @keyframes rise{from{transform:translateY(70px)}}
+    @keyframes settle{from{transform:rotate(-9deg) translateY(50px)}}
+    @keyframes cross{from{transform:translateX(-70px)}to{transform:translateX(46px)}}
+    @keyframes draw{from{transform:scale(.42)}}
+    .phones img+img,.island,.card,.boat,.six{animation:rise auto ease-out both;animation-timeline:view();animation-range:cover 0% cover 46%}
+    .card{animation-name:settle}
+    .six{animation-name:draw;transform-origin:0 0;animation-range:cover 12% cover 46%}
+    .boat{animation-name:cross;animation-timing-function:linear;animation-range:cover}
+  }
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+@media (max-width:760px){
+  .in{padding-inline:22px}
+  .top{min-height:0;display:flex;flex-direction:column-reverse}
+  .top .in{width:100%}
+  .cliffs{position:static;width:100%;height:auto;aspect-ratio:1/1}
+  h1{width:100%;max-width:340px;margin-top:34px}
+  .top p{margin:14px 0 40px;font-size:1.125rem}
+  .scene>.in{grid-template-columns:minmax(0,1fr);gap:36px;min-height:0;padding-block:64px 56px}
+  .phones{gap:14px;padding:0 0 36px}
+  .phones img{border-radius:24px;width:calc(50% - 7px)}
+  .phones img+img{margin-top:36px;margin-bottom:-36px}
+  .fd>.in,.tj>.in{padding-bottom:0}
+  .boat{width:min(420px,100vw);max-width:none;margin-left:50%;translate:-50% 0}
+  .island{width:min(420px,100%)}
+  .scene.bc>.in{min-height:640px;padding-block:28px 26px}
+  .six{right:auto;left:50%;translate:-50% 0;top:84px;width:270px}
+  .six span{width:44px;height:44px;left:calc(16.66% - 22px);top:calc(25% - 22px);line-height:43px;font-size:1.45rem}
+  .bc .say{padding:24px 24px 26px}
+  footer .in{grid-template-columns:minmax(0,1fr);gap:34px;padding-block:64px max(30px,env(safe-area-inset-bottom))}
+  .end{justify-self:start;text-align:left}
+  .end p:first-child{justify-content:flex-start}
+}
