@@ -5,7 +5,12 @@ maker of Urge Walk. This repo is the site. It is a
 plain static GitHub Pages site with no build step. Pushing to `main`
 redeploys https://dariustatum.com/.
 
-**Current (Nov 30, 2026): The Paperback Colophon is live.** Darius chose
+**Current (Dec 26, 2026): the homepage is The Crossing** (`index.html`,
+`crossing.css`, `assets/crossing/`), one scene per app. The photographs are at
+`photographs/index.html`. `docs/product/DESIGN-PRINCIPLES.md` is the source of
+truth; the notes below are history.
+
+**Nov 30, 2026: The Paperback Colophon went live.** Darius chose
 it on Nov 29 ("01 - Paperback Colophon is the best out of the three. It's
 enough.") and it shipped to `main` that night. Later on Nov 30 he asked
 to take the AI Studio polish notes and put them live. Read
